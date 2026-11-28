@@ -29,9 +29,24 @@ Mods-Ordner legen:
 
 Auf einem Dedicated Server gehoert sie in dessen Mods-Ordner.
 
+## Update von einer aelteren Fassung
+
+Die neue ZIP einfach ueber die alte legen, der Dateiname bleibt gleich.
+
+Ein neuer Spielstand ist nicht noetig. Die Mod schreibt nichts in den
+Spielstand - ihre Werte liegen in `modSettings/FS25_DrivingFeel`. Die
+Server-Vorgabe und die persoenlichen Werte bleiben deshalb erhalten, auch
+der Schalter fuer den Radschlupf, falls er eingeschaltet war. Dass dieser
+Schalter seit 1.3.1.0 ab Werk aus steht, gilt nur fuer eine frische
+Installation; eine vorhandene Einstellung wird nicht ueberschrieben.
+
+Tasten und Standardwerte sind unveraendert. Im Mehrspieler muss die Mod
+wie immer auf dem Server und bei jedem Mitspieler in derselben Fassung
+liegen.
+
 ## Stand
 
-Version 1.3.0.0, gebaut gegen descVersion 115.
+Version 1.3.1.1, gebaut gegen descVersion 115 - laeuft also ab Patch 1.25.
 
 ## Discord
 
