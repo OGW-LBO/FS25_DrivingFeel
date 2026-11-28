@@ -415,6 +415,10 @@ function FGMenuPage:onTabOpen(settingsFrame)
     if self._updateAlternating ~= nil then
         self._updateAlternating(self.fgLayout)
     end
+    if settingsFrame ~= nil and settingsFrame.settingsSlider ~= nil and self.fgLayout ~= nil
+            and settingsFrame.settingsSlider.setDataElement ~= nil then
+        settingsFrame.settingsSlider:setDataElement(self.fgLayout)
+    end
 end
 
 function FGMenuPage:onClickFgTab()
