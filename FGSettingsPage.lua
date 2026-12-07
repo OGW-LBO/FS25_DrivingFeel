@@ -26,7 +26,8 @@ end
 local t = FGSettingsPage.getText
 
 -- art:     "bool" = Aus/An, "faktor" = Anzeige als x0.85,
---          "liste" = feste Auswahl (texte = l10n-Schluessel, Werte 0..n-1)
+--          "zeit" = Anzeige als 0,20 s, "liste" = feste Auswahl
+--          (texte = l10n-Schluessel, Werte 0..n-1)
 -- bereich: "server" = Server-Vorgabe (nur Admin), "eigen" = eigene Werte
 --
 -- Die Abschnitte fuer die eigenen Werte entstehen aus genau dieser Liste,
@@ -88,6 +89,18 @@ FGSettingsPage.SERVER = {
               label = "fg_ui_daempfung",     tipp = "fg_ui_daempfung_t" },
             { key = "daempfungVoll", art = "faktor",
               label = "fg_ui_daempfungVoll", tipp = "fg_ui_daempfungVoll_t" },
+            { key = "achseVorn",     art = "faktor",
+              label = "fg_ui_achseVorn",     tipp = "fg_ui_achseVorn_t" },
+            { key = "achseHinten",   art = "faktor",
+              label = "fg_ui_achseHinten",   tipp = "fg_ui_achseHinten_t" },
+        },
+    },
+    {
+        titel = "fg_sec_hydraulik",
+        titelEigen = "fg_sec_eigen_hydraulik",
+        eintraege = {
+            { key = "armAnlauf", art = "zeit",
+              label = "fg_ui_armAnlauf", tipp = "fg_ui_armAnlauf_t" },
         },
     },
     {
@@ -230,11 +243,19 @@ function FGSettingsPage.baueWerte(eintrag)
     while wert <= max + step * 0.001 and #werte < 200 do
         local w = rundeAuf(wert, step)
         table.insert(werte, w)
-        if math.abs(w - 1.0) < 0.001 then
+
+        if eintrag.art == "zeit" then
+            if w <= 0.001 then
+                table.insert(texte, t("fg_opt_aus"))
+            else
+                table.insert(texte, string.format("%.2f s", w))
+            end
+        elseif math.abs(w - 1.0) < 0.001 then
             table.insert(texte, string.format("x%.2f  %s", w, t("fg_opt_serienwert")))
         else
             table.insert(texte, string.format("x%.2f", w))
         end
+
         wert = wert + step
     end
 

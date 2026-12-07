@@ -87,6 +87,17 @@ function FGSettingsEvent:readStream(streamId, connection)
         local keys   = FGSettings.sortedKeys()
 
         if anzahl ~= #keys then
+            -- Den Rest trotzdem leerlesen, sonst liest der naechste Empfaenger
+            -- an der falschen Stelle weiter. Der Aufbau ist bekannt: je Wert
+            -- erst das Kennzeichen, dann der Wert selbst.
+            for _ = 1, anzahl do
+                if streamReadBool(streamId) then
+                    streamReadBool(streamId)
+                else
+                    streamReadFloat32(streamId)
+                end
+            end
+
             Logging.warning(FahrGefuehl.LOG .. "Einstellungs-Sync verworfen: Sender hat %d Werte, " ..
                 "Empfaenger erwartet %d. Laeuft auf Server und Client dieselbe Mod-Version?",
                 anzahl, #keys)

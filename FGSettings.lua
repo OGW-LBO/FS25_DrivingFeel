@@ -27,6 +27,10 @@ FGSettings.META = {
     { key = "federVoll",     min = 0.25, max = 2.50, step = 0.05 },
     { key = "daempfung",     min = 0.25, max = 2.50, step = 0.05 },
     { key = "daempfungVoll", min = 0.25, max = 2.50, step = 0.05 },
+    { key = "achseVorn",     min = 0.50, max = 1.50, step = 0.05 },
+    { key = "achseHinten",   min = 0.50, max = 1.50, step = 0.05 },
+    -- Sekunden, keine Faktoren: 0 heisst "wie ab Werk".
+    { key = "armAnlauf",     min = 0.00, max = 1.00, step = 0.05 },
     -- Engere Grenzen: die Kabine haengt in ihren Anschlaegen, zu viel Weg
     -- schiebt sie aus der Geometrie, die der Erbauer vorgesehen hat.
     { key = "kabineAktiv",     bool = true },
@@ -124,6 +128,24 @@ function FGSettings.nachVerstellung(key, ziel)
 end
 
 
+-- Eine Einstellungsdatei von vor dieser Fassung kennt armAnlauf nicht. Dann
+-- den Wert jener Voreinstellung nachtragen, zu der die uebrigen Regler passen,
+-- sonst springt die Anzeige nach dem Update grundlos auf "Eigene".
+function FGSettings.ergaenzeAnlauf(ziel)
+    local vorher = ziel.armAnlauf
+
+    for nummer, satz in ipairs(FahrGefuehl.VOREINSTELLUNGEN) do
+        ziel.armAnlauf = satz.armAnlauf
+        if FahrGefuehl.erkenneVoreinstellung(ziel) == nummer then
+            return
+        end
+    end
+
+    -- Zu keiner Stufe passend: der eigene Wert bleibt stehen.
+    ziel.armAnlauf = vorher
+end
+
+
 -- Persoenliche Werte -------------------------------------------------------
 
 function FGSettings.getEigenFilename()
@@ -173,6 +195,8 @@ function FGSettings.loadEigene()
         FahrGefuehl.EIGEN.aktiv = aktiv
     end
 
+    local hatteAnlauf = xmlFile:getFloat("eigene.armAnlauf") ~= nil
+
     for _, key in ipairs(FahrGefuehl.FAKTOREN) do
         local v = xmlFile:getFloat("eigene." .. key)
         if v ~= nil then
@@ -181,6 +205,10 @@ function FGSettings.loadEigene()
     end
 
     xmlFile:delete()
+
+    if not hatteAnlauf then
+        FGSettings.ergaenzeAnlauf(FahrGefuehl.EIGEN)
+    end
 
     FahrGefuehl.EIGEN.voreinstellung = FahrGefuehl.erkenneVoreinstellung(FahrGefuehl.EIGEN)
 end
@@ -277,6 +305,8 @@ function FGSettings.load()
         return
     end
 
+    local hatteAnlauf = xmlFile:getFloat("settings.regler.armAnlauf") ~= nil
+
     for _, key in ipairs(FGSettings.sortedKeys()) do
         local pfad = "settings.regler." .. key
         if type(FahrGefuehl.CFG[key]) == "boolean" then
@@ -293,6 +323,10 @@ function FGSettings.load()
     end
 
     xmlFile:delete()
+
+    if not hatteAnlauf then
+        FGSettings.ergaenzeAnlauf(FahrGefuehl.CFG)
+    end
 
     -- Voreinstellung aus den geladenen Werten ableiten statt sie zu glauben:
     -- eine aeltere settings.xml kennt den Eintrag nicht, eine von Hand

@@ -8,3 +8,4 @@ veroeffentlichung_*.txt
 *.tmp
 __pycache__/
 _vorschau_breit.png
+screenshots/

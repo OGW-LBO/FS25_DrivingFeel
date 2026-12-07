@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="115" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>OGW</author>
-    <version>1.3.1.1</version>
+    <version>1.4.0.0</version>
 
     <title>
         <en>Driving Feel</en>
@@ -24,9 +24,15 @@ Since 1.2.0.0 the load counts: spring rate and damping each have a value for emp
 
 There is one more thing for multiplayer. Wheel physics runs on the server alone, and a client only ever receives a capped and smoothed wheel speed, so spinning wheels barely show. The mod sends the slip along from the server, so dust, dirt and the wheels themselves look like they do in single player. The switch sits under Multiplayer and is hidden in single player. It is off out of the box: that part is still beta, and feedback is welcome.
 
+New in 1.4.0.0: front and rear axle have their own spring factors. With the front softer than the rear the machine dips when braking and when lifting a full bucket, and rocks on after a bump - vehicles with one axle are not affected. On top of that there is a ramp-up time for the hydraulics: arms, cylinders and flaps run up and coast down again instead of jumping to full speed in a single step. Where a vehicle's author filled that in, theirs is kept.
+
 Console: fgStatus, fgSet, fgReload
 
-Script mod, so PC and Mac only.]]></en>
+Script mod, so PC and Mac only.
+
+A note on other mods: RealVehicleDynamics and Realistic Physics by RMark work on the same values - friction, cornering grip and suspension. Run one of them alongside this and the factors multiply, and afterwards neither mod finds its way back to the factory values. So please load only one of them.
+
+Latest version and bug reports: github.com/OGW-LBO/FS25_DrivingFeel]]></en>
         <de><![CDATA[Im Landwirtschafts-Simulator fährt jedes Fahrzeug wie auf Schienen. Diese Mod nimmt das ein Stück zurück.
 
 Sie ersetzt keine Fahrzeugwerte, sondern rechnet Faktoren auf die Reifen- und Federungswerte, die jedes Fahrzeug selbst mitbringt. Ein 90-PS-Traktor fühlt sich also weiterhin anders an als ein Großschlepper. Und weil die Mod an den Rädern ansetzt und nicht an den Fahrzeugdateien, erreicht sie auch die Fahrzeuge des Basisspiels, an die man sonst nicht herankommt.
@@ -41,9 +47,15 @@ Seit 1.2.0.0 zählt die Last mit: Federhärte und Dämpfung haben je einen Wert 
 
 Für den Mehrspieler kommt noch eine Sache dazu. Dort rechnet die Radphysik allein der Server, ein Client bekommt die Raddrehzahl nur gedeckelt und geglättet - durchdrehende Räder fallen deshalb kaum auf. Die Mod schickt den Schlupf vom Server nach, damit Staub, Dreck und Radbild wieder so aussehen wie im Einzelspieler. Der Schalter steht unter Mehrspieler und ist im Einzelspieler ausgeblendet. Ab Werk steht er aus: dieser Teil ist noch Beta, Rückmeldungen sind willkommen.
 
+Neu in 1.4.0.0: Vorder- und Hinterachse haben eigene Federfaktoren. Steht vorn weicher als hinten, taucht die Maschine beim Bremsen und beim Heben einer vollen Schaufel ein und wippt nach dem Überfahren nach - einachsige Fahrzeuge bleiben unberührt. Dazu kommt eine Anlaufzeit für die Hydraulik: Arme, Zylinder und Klappen laufen an und wieder aus, statt in einem einzigen Rechenschritt auf Vollgeschwindigkeit zu springen. Was ein Fahrzeugautor dort selbst eingetragen hat, bleibt stehen.
+
 Konsole: fgStatus, fgSet, fgReload
 
-Skript-Mod, läuft daher nur auf PC und Mac.]]></de>
+Skript-Mod, läuft daher nur auf PC und Mac.
+
+Hinweis zu anderen Mods: RealVehicleDynamics und Realistic Physics von RMark greifen an denselben Werten an - Reibung, Seitenführung und Federung. Läuft eine davon mit, multiplizieren sich die Faktoren, und hinterher findet keine der beiden Mods zu den Werkswerten zurück. Deshalb bitte immer nur eine davon laden.
+
+Aktuelle Fassung und Fehlermeldungen: github.com/OGW-LBO/FS25_DrivingFeel]]></de>
         <fr><![CDATA[Dans Farming Simulator, chaque véhicule roule comme sur des rails. Ce mod en reprend une partie.
 
 Il ne remplace aucune valeur de véhicule : il applique des facteurs aux valeurs de pneus et de suspension que chaque véhicule possède déjà. Un tracteur de 90 ch reste donc différent d'un gros tracteur. Et comme le mod agit sur les roues et non sur les fichiers de véhicule, il atteint aussi les véhicules du jeu de base, autrement inaccessibles.
@@ -58,9 +70,15 @@ Depuis la 1.2.0.0, la charge compte : la raideur et l'amortissement ont chacun u
 
 Une chose de plus pour le multijoueur. La physique des roues tourne uniquement sur le serveur et un client ne reçoit qu'une vitesse de roue plafonnée et lissée - le patinage se remarque donc à peine. Le mod transmet le patinage depuis le serveur, pour que la poussière, la boue et les roues retrouvent l'aspect du solo. L'interrupteur se trouve sous Multijoueur et reste masqué en solo. Il est désactivé d'origine : cette partie est encore en bêta, et les retours sont bienvenus.
 
+Nouveau en 1.4.0.0 : l'essieu avant et l'essieu arrière ont leurs propres facteurs de ressort. Avec l'avant plus souple que l'arrière, la machine plonge au freinage et lors du levage d'un godet plein, et oscille après une bosse - les véhicules à un seul essieu ne sont pas concernés. S'y ajoute un temps de montée pour l'hydraulique : bras, vérins et volets démarrent et s'arrêtent progressivement au lieu de passer à pleine vitesse en un seul pas de calcul. Si l'auteur du véhicule l'a renseigné, le sien est conservé.
+
 Console : fgStatus, fgSet, fgReload
 
-Mod de script, donc PC et Mac uniquement.]]></fr>
+Mod de script, donc PC et Mac uniquement.
+
+À propos d'autres mods : RealVehicleDynamics et Realistic Physics de RMark agissent sur les mêmes valeurs - friction, adhérence latérale et suspension. Si l'un d'eux tourne en parallèle, les facteurs se multiplient, et ensuite aucun des deux ne retrouve les valeurs d'origine. N'en chargez donc qu'un seul.
+
+Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]></fr>
     </description>
 
     <iconFilename>icon_DrivingFeel.dds</iconFilename>
@@ -318,6 +336,48 @@ Mod de script, donc PC et Mac uniquement.]]></fr>
             <fr>Chargé, il faut plus d'amortissement, sinon la masse continue d'osciller.</fr>
         </text>
 
+        <text name="fg_ui_achseVorn">
+            <en>Front axle</en>
+            <de>Vorderachse</de>
+            <fr>Essieu avant</fr>
+        </text>
+        <text name="fg_ui_achseVorn_t">
+            <en>Below 1.00 the front dips when braking and when lifting a full bucket.</en>
+            <de>Unter 1,00 taucht die Front beim Bremsen und beim Heben einer vollen Schaufel ein.</de>
+            <fr>En dessous de 1,00, l'avant plonge au freinage et lors du levage d'un godet plein.</fr>
+        </text>
+        <text name="fg_ui_achseHinten">
+            <en>Rear axle</en>
+            <de>Hinterachse</de>
+            <fr>Essieu arrière</fr>
+        </text>
+        <text name="fg_ui_achseHinten_t">
+            <en>Above 1.00 the rear stays higher, so the pitching is more pronounced. Vehicles with one axle are not affected.</en>
+            <de>Über 1,00 bleibt das Heck höher stehen, das Nicken wird dadurch deutlicher. Einachsige Fahrzeuge bleiben unberührt.</de>
+            <fr>Au-dessus de 1,00, l'arrière reste plus haut et le tangage devient plus marqué. Les véhicules à un seul essieu ne sont pas concernés.</fr>
+        </text>
+
+        <text name="fg_sec_hydraulik">
+            <en>Hydraulics (all vehicles)</en>
+            <de>Hydraulik (alle Fahrzeuge)</de>
+            <fr>Hydraulique (tous les véhicules)</fr>
+        </text>
+        <text name="fg_sec_eigen_hydraulik">
+            <en>Mine: hydraulics</en>
+            <de>Meine: Hydraulik</de>
+            <fr>Les miens : hydraulique</fr>
+        </text>
+        <text name="fg_ui_armAnlauf">
+            <en>Ramp-up time</en>
+            <de>Anlaufzeit</de>
+            <fr>Temps de montée</fr>
+        </text>
+        <text name="fg_ui_armAnlauf_t">
+            <en>Time an arm, a cylinder or a flap needs to reach full speed after the key is pressed, and the same again to coast down. Off means it jumps straight to full speed as it does stock. Anything the vehicle's author set is left alone.</en>
+            <de>Zeit, bis ein Arm, ein Zylinder oder eine Klappe nach dem Tastendruck seine volle Geschwindigkeit erreicht, und ebenso lange zum Auslaufen. Aus heißt, er springt wie ab Werk sofort auf Vollgas. Was der Fahrzeugautor selbst eingetragen hat, bleibt unberührt.</de>
+            <fr>Temps qu'un bras, un vérin ou un volet met à atteindre sa vitesse maximale après l'appui, et autant pour s'arrêter. Désactivé, il passe aussitôt à pleine vitesse comme à l'origine. Ce qui a été réglé par l'auteur du véhicule reste inchangé.</fr>
+        </text>
+
         <text name="fg_sec_kabine">
             <en>Cab and seat</en>
             <de>Kabine und Sitz</de>
@@ -453,6 +513,17 @@ Mod de script, donc PC et Mac uniquement.]]></fr>
             <fr>La suspension a deux valeurs, une à vide et une en charge complète. Entre les deux, elles sont mélangées selon la charge que porte réellement chaque roue, rapportée à la charge pour laquelle le pneu a été conçu. Un ressort réel est dimensionné pour sa charge nominale et reste donc trop ferme à vide : une valeur à vide sous 1,00 et une valeur en charge au-dessus s'en approchent. La cabine et le siège ont leurs trois propres valeurs, réglées d'origine pour calmer l'image. Les pédales sont à l'origine avec 1,00. Dans le préréglage Réaliste, la suspension est calculée et non estimée : 0,60 ramène la fréquence propre des véhicules de 3,15 à 2,44 Hz, ce qui correspond à un essieu avant suspendu de tracteur. La valeur en charge est double pour que la fréquence reste la même au double de la charge, et l'amortissement suit par la racine carrée afin de conserver le caractère.</fr>
         </text>
 
+        <text name="fg_help_hydraulikTitle">
+            <en>Hydraulics</en>
+            <de>Hydraulik</de>
+            <fr>Hydraulique</fr>
+        </text>
+        <text name="fg_help_hydraulik">
+            <en>The game does not move a loader arm with force; it sets it to its angles step by step, so a load can never push it down. What the game does know is a ramp-up time, but hardly any vehicle fills it in, and without it the arm jumps to full speed in a single step. That is where this slider comes in, letting arms, cylinders and flaps run up and coast down again. It applies to every moving part of a vehicle, tailgates and support legs included. Where the builder filled in a ramp-up time, theirs is kept.</en>
+            <de>Der Arm eines Frontladers wird vom Spiel nicht mit Kraft bewegt, sondern Schritt für Schritt auf seine Winkel gesetzt - Last kann ihn also nie herunterdrücken. Was das Spiel kennt, ist eine Anlaufzeit, nur trägt sie kaum ein Fahrzeug ein; ohne sie springt der Arm in einem einzigen Rechenschritt auf Vollgeschwindigkeit. Genau dort setzt der Regler an und lässt Arme, Zylinder und Klappen anlaufen und wieder auslaufen. Das wirkt auf alle beweglichen Teile eines Fahrzeugs, auch auf Heckklappen und Stützfüße. Hat der Erbauer selbst eine Anlaufzeit eingetragen, bleibt seine stehen.</de>
+            <fr>Le jeu ne déplace pas un bras de chargeur avec une force : il le place pas à pas sur ses angles, de sorte qu'une charge ne peut jamais l'abaisser. Ce que le jeu connaît, c'est un temps de montée, mais presque aucun véhicule ne le renseigne, et sans lui le bras passe à pleine vitesse en un seul pas de calcul. C'est là qu'intervient ce curseur : bras, vérins et volets démarrent et s'arrêtent progressivement. Cela s'applique à toutes les pièces mobiles d'un véhicule, y compris les portes arrière et les béquilles. Si le créateur a renseigné un temps de montée, le sien est conservé.</fr>
+        </text>
+
         <text name="fg_help_kabineTitle">
             <en>When the view shakes</en>
             <de>Wenn das Bild wackelt</de>
@@ -504,6 +575,10 @@ Mod de script, donc PC et Mac uniquement.]]></fr>
                 <paragraph>
                     <title text="$l10n_fg_help_lastTitle"/>
                     <text text="$l10n_fg_help_last"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_fg_help_hydraulikTitle"/>
+                    <text text="$l10n_fg_help_hydraulik"/>
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_fg_help_kabineTitle"/>
