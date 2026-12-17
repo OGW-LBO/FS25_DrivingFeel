@@ -1,20 +1,17 @@
-"""Build FS25_DrivingFeel (Quellordner Codex/FahrGefuehl).
+"""Build FS25_DrivingFeel (Quellordner Codex/Dezember_2026/FS25_DrivingFeel).
 
 Zeichnet das Mod-Icon auf dem GIANTS-ModIcon-Template (512x512 DXT1 ohne
 Mipmaps), prueft modDesc.xml und packt die ZIP. Die ZIP bleibt in diesem
 Ordner und wird NICHT in den Mods-Ordner kopiert - das macht der Nutzer selbst.
 
 Der ZIP-Name ist englisch (ModHub-Richtlinie 5.2: ein deutscher Dateiname ist
-ein Fail). Quellordner und die deutschen Bezeichner im Lua bleiben davon
-unberuehrt.
+ein Fail).
 """
 
 import os
 import struct
 import xml.dom.minidom
 import zipfile
-
-from PIL import Image, ImageDraw, ImageFilter
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
@@ -24,109 +21,137 @@ ICON = "icon_DrivingFeel.dds"
 TEMPLATE = r"C:\Users\Admin\Downloads\FS25_ModHub_BG512.png"
 
 LUA = [
-    "FahrGefuehl.lua",
-    "FGSettings.lua",
-    "FGSettingsEvent.lua",
-    "FGPlayerEvent.lua",
-    "FGSlip.lua",
-    "FGSlipEvent.lua",
-    "FGKabine.lua",
-    "FGPedal.lua",
-    "FGSettingsPage.lua",
-    "FGUIHelper.lua",
-    "FGMenuPage.lua",
-    "FGMod.lua",
+    "scripts/settings/SettingDefinitions.lua",
+    "scripts/settings/SettingPresets.lua",
+    "scripts/settings/SettingTopics.lua",
+    "scripts/settings/DrivingFeelSettings.lua",
+    "scripts/settings/SettingsStorage.lua",
+    "scripts/settings/SettingsConsole.lua",
+    "scripts/events/ServerSettingsEvent.lua",
+    "scripts/events/PersonalSettingsEvent.lua",
+    "scripts/events/VehicleStatusEvent.lua",
+    "scripts/vehicle/AutopilotMonitor.lua",
+    "scripts/vehicle/WheelTuning.lua",
+    "scripts/vehicle/GroundTuning.lua",
+    "scripts/vehicle/DriveTuning.lua",
+    "scripts/vehicle/BodyTuning.lua",
+    "scripts/vehicle/CouplingTuning.lua",
+    "scripts/vehicle/HydraulicTuning.lua",
+    "scripts/vehicle/PedalTuning.lua",
+    "scripts/vehicle/CabSuspension.lua",
+    "scripts/vehicle/WheelSync.lua",
+    "scripts/gui/SimpleRows.lua",
+    "scripts/gui/SettingsPage.lua",
+    "scripts/gui/SettingsTab.lua",
+    "scripts/DrivingFeel.lua",
 ]
-DATEIEN = ["modDesc.xml"] + LUA + ["gui/FGMenu.xml", ICON]
+# Steht in <specializations>, nicht in <extraSourceFiles> - sonst laedt das Spiel die Datei doppelt.
+SPEZIALISIERUNG = "scripts/vehicle/DrivingFeelVehicle.lua"
+GUI = "gui/SettingsPage.xml"
+DATEIEN = ["modDesc.xml"] + LUA + [SPEZIALISIERUNG, GUI, ICON]
 
-# --- Icon: Rad mit Feder ueber der Fahrbahn. Dunkler Grund -> helles Motiv.
-SIZE = 512
-F = 2  # in doppelter Aufloesung zeichnen, dann glatt verkleinern
-HELL = (232, 236, 240, 255)
-GELB = (250, 180, 40, 255)
+# Die Vorlage liegt nur auf dem eigenen Rechner. Der Release-Workflow auf GitHub nimmt das
+# eingecheckte Icon.
+def zeichne_icon():
+    from PIL import Image, ImageDraw, ImageFilter
 
-
-def motiv():
-    import math
-
-    ebene = Image.new("RGBA", (SIZE * F, SIZE * F), (0, 0, 0, 0))
-    d = ImageDraw.Draw(ebene)
-
-    def p(*w):
-        return [v * F for v in w]
-
-    # Aufbau oben, darunter die Feder
-    d.rectangle(p(132, 58, 380, 92), fill=HELL)
-
-    federOben, federUnten = 92, 214
-    windungen = 4
-    hoehe = (federUnten - federOben) / float(windungen)
-    links, rechts = 186, 326
-    punkte = []
-    for i in range(windungen + 1):
-        y = federOben + i * hoehe
-        punkte.append((links if i % 2 == 0 else rechts, y))
-        punkte.append((rechts if i % 2 == 0 else links, y + hoehe * 0.5))
-    for i in range(len(punkte) - 1):
-        x1, y1 = punkte[i]
-        x2, y2 = punkte[i + 1]
-        if y2 <= federUnten:
-            d.line(p(x1, y1, x2, y2), fill=GELB, width=20 * F)
-
-    # Rad: Reifen, Nabe, vier Speichen
-    mx, my, r = 256, 332, 108
-    d.ellipse(p(mx - r, my - r, mx + r, my + r), outline=HELL, width=30 * F)
-    for i in range(4):
-        winkel = math.radians(45 + i * 90)
-        d.line(p(mx, my,
-                 mx + math.cos(winkel) * (r - 24),
-                 my + math.sin(winkel) * (r - 24)), fill=HELL, width=16 * F)
-    d.ellipse(p(mx - 34, my - 34, mx + 34, my + 34), fill=HELL)
-
-    # Fahrbahn
-    d.rectangle(p(64, 462, 448, 486), fill=HELL)
-
-    return ebene
+    # --- Icon: Rad mit Feder ueber der Fahrbahn. Dunkler Grund -> helles Motiv.
+    SIZE = 512
+    F = 2  # in doppelter Aufloesung zeichnen, dann glatt verkleinern
+    HELL = (232, 236, 240, 255)
+    GELB = (250, 180, 40, 255)
 
 
-grund = Image.open(TEMPLATE).convert("RGBA").resize((SIZE * F, SIZE * F), Image.LANCZOS)
-m = motiv()
-schatten = Image.new("RGBA", m.size, (0, 0, 0, 0))
-schatten.putalpha(m.split()[3].point(lambda a: int(a * 0.55)))
-schatten = schatten.filter(ImageFilter.GaussianBlur(10 * F))
-versatz = Image.new("RGBA", m.size, (0, 0, 0, 0))
-versatz.paste(schatten, (6 * F, 8 * F))
-bild = Image.alpha_composite(Image.alpha_composite(grund, versatz), m)
-bild = bild.resize((SIZE, SIZE), Image.LANCZOS).convert("RGB")
-bild.save("_icon_vorschau.png")  # Kontrollbild und zugleich icon_512.png fuers Formular
+    def motiv():
+        import math
 
-tmp = ICON + ".tmp"
-bild.save(tmp, format="DDS", pixel_format="DXT1")
-with open(tmp, "rb") as f:
-    daten = bytearray(f.read())
-os.remove(tmp)
+        ebene = Image.new("RGBA", (SIZE * F, SIZE * F), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ebene)
 
-# DDS-Header auf TestRunner-Vorgabe (512x512 DXT1, keine Mipmaps)
-daten = daten[: 128 + 131072]
-struct.pack_into("<I", daten, 8, 0xA1007)
-struct.pack_into("<I", daten, 28, 1)
-struct.pack_into("<I", daten, 108, 0x1000)
-struct.pack_into("<I", daten, 112, 0)
+        def p(*w):
+            return [v * F for v in w]
 
-with open(ICON, "wb") as f:
-    f.write(daten)
+        # Aufbau oben, darunter die Feder
+        d.rectangle(p(132, 58, 380, 92), fill=HELL)
 
-assert os.path.getsize(ICON) == 131200
-print("Icon:", ICON, os.path.getsize(ICON), "Bytes")
+        federOben, federUnten = 92, 214
+        windungen = 4
+        hoehe = (federUnten - federOben) / float(windungen)
+        links, rechts = 186, 326
+        punkte = []
+        for i in range(windungen + 1):
+            y = federOben + i * hoehe
+            punkte.append((links if i % 2 == 0 else rechts, y))
+            punkte.append((rechts if i % 2 == 0 else links, y + hoehe * 0.5))
+        for i in range(len(punkte) - 1):
+            x1, y1 = punkte[i]
+            x2, y2 = punkte[i + 1]
+            if y2 <= federUnten:
+                d.line(p(x1, y1, x2, y2), fill=GELB, width=20 * F)
+
+        # Rad: Reifen, Nabe, vier Speichen
+        mx, my, r = 256, 332, 108
+        d.ellipse(p(mx - r, my - r, mx + r, my + r), outline=HELL, width=30 * F)
+        for i in range(4):
+            winkel = math.radians(45 + i * 90)
+            d.line(p(mx, my,
+                     mx + math.cos(winkel) * (r - 24),
+                     my + math.sin(winkel) * (r - 24)), fill=HELL, width=16 * F)
+        d.ellipse(p(mx - 34, my - 34, mx + 34, my + 34), fill=HELL)
+
+        # Fahrbahn
+        d.rectangle(p(64, 462, 448, 486), fill=HELL)
+
+        return ebene
+
+
+    grund = Image.open(TEMPLATE).convert("RGBA").resize((SIZE * F, SIZE * F), Image.LANCZOS)
+    m = motiv()
+    schatten = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    schatten.putalpha(m.split()[3].point(lambda a: int(a * 0.55)))
+    schatten = schatten.filter(ImageFilter.GaussianBlur(10 * F))
+    versatz = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    versatz.paste(schatten, (6 * F, 8 * F))
+    bild = Image.alpha_composite(Image.alpha_composite(grund, versatz), m)
+    bild = bild.resize((SIZE, SIZE), Image.LANCZOS).convert("RGB")
+    bild.save("_icon_vorschau.png")  # Kontrollbild und zugleich icon_512.png fuers Formular
+
+    tmp = ICON + ".tmp"
+    bild.save(tmp, format="DDS", pixel_format="DXT1")
+    with open(tmp, "rb") as f:
+        daten = bytearray(f.read())
+    os.remove(tmp)
+
+    # DDS-Header auf TestRunner-Vorgabe (512x512 DXT1, keine Mipmaps)
+    daten = daten[: 128 + 131072]
+    struct.pack_into("<I", daten, 8, 0xA1007)
+    struct.pack_into("<I", daten, 28, 1)
+    struct.pack_into("<I", daten, 108, 0x1000)
+    struct.pack_into("<I", daten, 112, 0)
+
+    with open(ICON, "wb") as f:
+        f.write(daten)
+
+    assert os.path.getsize(ICON) == 131200
+    print("Icon:", ICON, os.path.getsize(ICON), "Bytes")
+
+
+if os.path.exists(TEMPLATE):
+    zeichne_icon()
+else:
+    assert os.path.getsize(ICON) == 131200
+    print("Icon: Vorlage fehlt, nehme", ICON)
 
 # --- modDesc pruefen ---------------------------------------------------------
 dom = xml.dom.minidom.parse("modDesc.xml")
-assert dom.documentElement.getAttribute("descVersion") == "115"
+assert dom.documentElement.getAttribute("descVersion") == "117"
 
 quellen = [k.getAttribute("filename") for k in dom.getElementsByTagName("sourceFile")]
 for q in quellen:
     assert os.path.exists(q), "fehlt: %s" % q
 assert quellen == LUA, "Reihenfolge in modDesc und build.py laufen auseinander"
+spezialisierungen = [k.getAttribute("filename") for k in dom.getElementsByTagName("specialization")]
+assert spezialisierungen == [SPEZIALISIERUNG] and os.path.exists(SPEZIALISIERUNG)
 
 # Doppelte Schluessel faellt sonst niemandem auf: im Spiel gewinnt einer von
 # beiden, und welcher, ist nicht zugesichert.
@@ -156,13 +181,13 @@ for el in dom.getElementsByTagName("helpLines")[0].getElementsByTagName("*"):
             assert wert[6:] in texte, "Hilfe-Text fehlt: %s" % wert
 
 # jeder l10n-Schluessel, den der Lua-Code nennt, muss es geben
-quelltext = "".join(open(d, encoding="utf-8").read() for d in LUA)
+quelltext = "".join(open(d, encoding="utf-8").read() for d in LUA + [SPEZIALISIERUNG])
 import re
 for schluessel in sorted(set(re.findall(r'"(fg_[A-Za-z0-9_]+)"', quelltext))):
     assert schluessel in texte, "l10n fehlt fuer %s" % schluessel
 
 # GUI-XML: jeder $l10n_-Verweis muss existieren
-gui = open("gui/FGMenu.xml", encoding="utf-8").read()
+gui = open(GUI, encoding="utf-8").read()
 for schluessel in sorted(set(re.findall(r"\$l10n_([A-Za-z0-9_]+)", gui))):
     assert schluessel in texte, "l10n fehlt fuer GUI-Schluessel %s" % schluessel
 
@@ -170,9 +195,9 @@ for schluessel in sorted(set(re.findall(r"\$l10n_([A-Za-z0-9_]+)", gui))):
 # "\bname\s*\(", erwischt also auch "name (" mit Leerzeichen - und damit sogar
 # eine Erwaehnung im Kommentar. Deshalb hier dieselbe Suche und nicht nur
 # "name(" als Zeichenkette.
-for datei in LUA:
+for datei in LUA + [SPEZIALISIERUNG]:
     inhalt = open(datei, encoding="utf-8").read()
-    for verboten in ("pcall", "xpcall", "loadstring", "collectgarbage"):
+    for verboten in ("pcall", "xpcall", "load", "loadstring", "collectgarbage"):
         treffer = re.findall(r"\b%s\s*\(" % verboten, inhalt)
         assert not treffer, "%s nutzt %dx %s()" % (datei, len(treffer), verboten)
 

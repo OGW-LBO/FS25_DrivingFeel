@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<GUI>
+    <GuiElement profile="fs25_menuContainer">
+        <BoxLayout profile="fs25_subCategorySelectorTabbedBox">
+            <Button profile="fs25_subCategorySelectorTabbedTab" id="drivingFeelTab" text="$l10n_fg_tabTitle">
+                <ThreePartBitmap profile="fs25_subCategorySelectorTabbedTabBg" name="background"/>
+            </Button>
+        </BoxLayout>
+        <GuiElement profile="fs25_subCategorySelectorTabbedContainer" id="drivingFeelPage">
+            <ScrollingLayout profile="fs25_settingsLayout" id="drivingFeelLayout">
+                <Text profile="fs25_settingsSectionHeader" id="drivingFeelHeaderTemplate" name="sectionHeader"/>
+                <Bitmap profile="fs25_multiTextOptionContainer" id="drivingFeelRowTemplate">
+                    <MultiTextOption profile="fs25_settingsMultiTextOption">
+                        <Text profile="fs25_multiTextOptionTooltip" name="ignore"/>
+                    </MultiTextOption>
+                    <Text profile="fs25_settingsMultiTextOptionTitle"/>
+                </Bitmap>
+            </ScrollingLayout>
+            <Bitmap profile="fs25_settingsTooltipSeparator"/>
+        </GuiElement>
+    </GuiElement>
+</GUI>

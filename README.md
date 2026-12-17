@@ -1,24 +1,32 @@
 # Fahr-Gefühl
 
-Fahrphysik aller Fahrzeuge einstellbar: Reifen, Federung, Pedalverlauf.
+Fahrphysik aller Fahrzeuge einstellbar: Reifen, Federung, Schwerpunkt, Kupplung, Untergrund.
 
 Im Landwirtschafts-Simulator fährt jedes Fahrzeug wie auf Schienen. Diese Mod nimmt das ein Stück zurück.
 
-Sie ersetzt keine Fahrzeugwerte, sondern rechnet Faktoren auf die Reifen- und Federungswerte, die jedes Fahrzeug selbst mitbringt. Ein 90-PS-Traktor fühlt sich also weiterhin anders an als ein Großschlepper. Und weil die Mod an den Rädern ansetzt und nicht an den Fahrzeugdateien, erreicht sie auch die Fahrzeuge des Basisspiels, an die man sonst nicht herankommt.
+Sie ersetzt keine Fahrzeugwerte, sondern rechnet Faktoren auf die Werte, die jedes Fahrzeug selbst mitbringt. Ein 90-PS-Traktor fühlt sich also weiterhin anders an als ein Großschlepper. Sie setzt am Fahrzeug an und nicht an seinen Dateien, deshalb erreicht sie auch die Fahrzeuge des Basisspiels.
 
-Regler gibt es für Seitenführung (die Reifen schieben in der Kurve und am Hang früher zur Seite), Antrieb (die Räder drehen unter Last früher durch), Reibung (der Grip auf jedem Untergrund), Bremskraft sowie Federhärte und Dämpfung. Zugfahrzeuge und Anhänger sind dabei getrennt, denn zu wenig Seitenführung am Hänger lässt ihn hinter dem Traktor pendeln - ab Werk stehen die Anhänger deshalb auf Serie.
+Zugfahrzeuge, Anhänger und Anbaugeräte werden getrennt eingestellt:
+- Seitenführung, Antrieb, Reibung und Bremskraft
+- Federhärte und Dämpfung, jeweils für leer und für beladen
+- Höhe des Schwerpunkts und Massenträgheit
+- Stützlast, Steifigkeit der Kupplung und Pendeldämpfung für Anhänger und Anbaugeräte
 
-Wer nicht jeden einzelnen Regler anfassen will, nimmt eine der vier Voreinstellungen: Serie, Sanft, Deutlich oder Realistisch. Serie heißt, jedes Fahrzeug fährt genau wie ohne die Mod. Realistisch ist dabei keine Geschmacksfrage, sondern gerechnet: die Fahrzeuge des Spiels federn im Mittel mit 3,15 Hz, eine gefederte Traktor-Vorderachse liegt in Wirklichkeit bei 2,0 bis 2,5 Hz.
+Dazu kommen:
+- Grip und Federhärte für Vorder- und Hinterachse, für Unter- und Übersteuern
+- Grip auf Asphalt, Feldweg und Acker, und was davon bei Nässe übrig bleibt
+- trägere Pedale und eine Hydraulik, die anläuft und ausläuft
+- eine ruhigere Kabine
 
-Zu finden ist alles unter ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ein Wert wirkt sofort, auch auf Fahrzeuge, die schon draußen stehen. Im Mehrspieler gehören die Werte dem Server und nur ein Admin stellt sie, zusätzlich kann aber jeder Spieler eigene Werte einschalten, die dann nur für die Fahrzeuge gelten, in denen er selbst sitzt.
+Einstellen ist einfach: eine Auswahl genügt, Original, Sanft, Deutlich oder Realistisch. Wer mag, stellt fünf Themen wie Rutschen, Federn oder Regen einzeln auf Leicht, Mittel oder Stark. Alle Einzelwerte gibt es auf Wunsch dazu. Original heißt, jedes Fahrzeug fährt genau wie ohne die Mod.
 
-Seit 1.2.0.0 zählt die Last mit: Federhärte und Dämpfung haben je einen Wert für leer und einen für voll beladen, dazwischen wird nach der Last gemischt, die jedes Rad gerade trägt. Eine Feder ist für ihre Nennlast gebaut und leer deshalb zu hart - genau das lässt sich damit nachstellen. Kabine, Sitz und Fahrerfigur werden ab Werk straffer gehalten, damit das Bild in der Innenansicht ruhiger steht, und Gas und Bremse lassen sich träger stellen, damit eine schwere Maschine sich auch so anfühlt.
+Zu finden ist alles unter ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ein Wert wirkt sofort.
 
-Seit 1.4.0.0 haben Vorder- und Hinterachse eigene Federfaktoren. Steht vorn weicher als hinten, taucht die Maschine beim Bremsen und beim Heben einer vollen Schaufel ein und wippt nach dem Überfahren nach; einachsige Fahrzeuge bleiben unberührt. Dazu kommt eine Anlaufzeit für die Hydraulik: Arme, Zylinder und Klappen laufen an und wieder aus, statt in einem einzigen Rechenschritt auf Vollgeschwindigkeit zu springen. Was ein Fahrzeugautor dort selbst eingetragen hat, bleibt stehen.
+Helfer fahren immer mit Originalwerten, damit Spur, Bremsweg und Arbeitsstellung genau bleiben.
 
-Für den Mehrspieler kommt noch eine Sache dazu. Dort rechnet die Radphysik allein der Server, ein Client bekommt die Raddrehzahl nur gedeckelt und geglättet - durchdrehende Räder fallen deshalb kaum auf. Die Mod schickt den Schlupf vom Server nach, damit Staub, Dreck und Radbild wieder so aussehen wie im Einzelspieler. Der Schalter steht unter Mehrspieler und ist im Einzelspieler ausgeblendet.
+Im Mehrspieler stellt ein Admin die Server-Vorgabe ein. Jeder Spieler kann mit eigenen Werten fahren, solange der Admin das nicht abstellt. Der Server schickt Raddrehzahl, Schlupf, Federweg und Motorbremse mit dem Fahrzeug mit, damit Räder, Staub und Motorklang zu dem passen, was er rechnet. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.
 
-Konsole: fgStatus, fgSet, fgReload
+Konsole: fgStatus, fgSet, fgReload. fgStatus zeigt im Fahrzeug auch, welche Werte der Server dafür benutzt und wie stark die Räder durchdrehen.
 
 Skript-Mod, läuft daher nur auf PC und Mac.
 
@@ -46,30 +54,36 @@ umschreibt, waehrend diese Mod mit Multiplikatoren arbeitet.
 
 ## Update von einer aelteren Fassung
 
-Die neue ZIP einfach ueber die alte legen, der Dateiname bleibt gleich.
+Die neue ZIP ueber die alte legen, der Dateiname bleibt gleich. Ein neuer
+Spielstand ist nicht noetig, die Mod schreibt nichts in den Spielstand.
 
-Ein neuer Spielstand ist nicht noetig. Die Mod schreibt nichts in den
-Spielstand - ihre Werte liegen in `modSettings/FS25_DrivingFeel`. Die
-Server-Vorgabe und die persoenlichen Werte bleiben deshalb erhalten, auch
-der Schalter fuer den Radschlupf, falls er eingeschaltet war. Dass dieser
-Schalter seit 1.3.1.0 ab Werk aus steht, gilt nur fuer eine frische
-Installation; eine vorhandene Einstellung wird nicht ueberschrieben.
+Server und alle Mitspieler muessen gemeinsam auf 2.0.0.3 umziehen: Der
+Radzustand reist mit den normalen Fahrzeugdaten, beide Seiten muessen
+dieselbe Fassung haben.
 
-Tasten sind unveraendert. Die drei neuen Regler stehen in den
-Voreinstellungen Serie und Sanft auf Werten, die nichts aendern; wer eine
-aeltere Einstellungsdatei hat, findet seine Voreinstellung also weiterhin
-so vor, wie er sie verlassen hat.
+Die Einstellungen liegen in `modSettings/FS25_DrivingFeel`, ab 2.0.0.3 in
+`serverSettings.xml` und `personalSettings.xml`. Beim ersten Start werden
+`settings.xml` und `eigene.xml` der alten Fassung uebernommen:
 
-Im Mehrspieler sollten Server und Mitspieler zusammen umziehen. Zwischen
-ihnen laufen seit 1.4.0.0 drei Werte mehr - die beiden Achsfaktoren und
-die Anlaufzeit. Treffen zwei Fassungen aufeinander, bricht nichts: beide
-Seiten zaehlen die Werte und verwerfen eine Meldung, die nicht passt, mit
-einem Hinweis im Log. Die Server-Vorgabe oder die persoenlichen Werte
-kommen dann aber nicht beim anderen an.
+- Eine Voreinstellung wird zur heutigen Voreinstellung gleichen Namens.
+- Eigene Werte bleiben, wie sie sind. Anhaenger und Anbaugeraete bekommen
+  beide die alten Anhaengerwerte, alles Neue steht neutral.
+
+Die alten Dateien bleiben unveraendert liegen, ein Rueckweg auf 1.4.0.0 ist
+also moeglich. Persoenliche Werte gelten nur noch im Mehrspieler.
+
+## Aufbau
+
+- `scripts/settings` - Einstellungen, Voreinstellungen, Dateien, Konsole
+- `scripts/events` - Abgleich zwischen Server und Mitspielern
+- `scripts/vehicle` - Spezialisierung und je ein Modul fuer Reifen und
+  Federung, Untergrund, Antrieb, Schwerpunkt, Kupplung, Hydraulik, Pedale, Kabine
+  und Radzustand
+- `scripts/gui` - Seite in den Allgemeinen Einstellungen
 
 ## Stand
 
-Version 1.4.0.0, gebaut gegen descVersion 115 - laeuft also ab Patch 1.25.
+Version 2.0.0.3, gebaut gegen descVersion 117.
 
 ## Discord
 

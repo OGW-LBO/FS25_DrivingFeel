@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<modDesc descVersion="115" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
+<modDesc descVersion="117" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>OGW</author>
-    <version>1.4.0.0</version>
+    <version>2.0.0.3</version>
 
     <title>
         <en>Driving Feel</en>
@@ -12,71 +12,131 @@
     <description>
         <en><![CDATA[In Farming Simulator every vehicle drives as if it were on rails. This mod takes some of that away.
 
-It does not replace any vehicle values. Instead it applies factors to the tyre and suspension values each vehicle already brings along, so a 90 hp tractor still feels different from a big one. And because it works on the wheels rather than on the vehicle files, it reaches the base game vehicles as well, which you otherwise cannot touch.
+It does not replace any vehicle values. Instead it applies factors to the values each vehicle already brings along, so a 90 hp tractor still feels different from a big one. It works on the vehicle itself and not on its files, so it reaches the base game vehicles as well.
 
-There are sliders for cornering grip (the tyres push to the side earlier in bends and on slopes), traction (the wheels spin earlier under load), friction (grip on every surface), brake force, and spring rate and damping. Tractors and trailers are kept apart, because too little cornering grip on a trailer makes it sway behind the tractor - trailers are therefore left at stock out of the box.
+Towing vehicles, trailers and implements are set separately:
+- cornering grip, traction, friction and brake force
+- spring rate and damping, each for empty and for loaded
+- height of the centre of gravity and inertia
+- drawbar load, stiffness of the coupling and sway damping for trailers and implements
 
-If you would rather not touch every single slider, take one of the four presets: Stock, Gentle, Noticeable or True to life. Stock means every vehicle drives exactly as it would without the mod. True to life is not a matter of taste but worked out: the game's vehicles ride at about 3.15 Hz on average, while a suspended tractor front axle sits at 2.0 to 2.5 Hz in reality.
+On top of that:
+- grip and spring rate for front and rear axle, for understeer and oversteer
+- grip on asphalt, track and field, and how much of it is left when it is wet
+- slower pedals and hydraulics that run up and coast down
+- a calmer cab
 
-You will find all of it under ESC - General Settings - Driving Feel. A value takes effect right away, including on vehicles already standing out in the world. In multiplayer the values belong to the server and only an admin sets them, but on top of that every player can switch on their own values, which then only apply to the vehicles that player is sitting in.
+Setting it up is simple: one choice is enough, Original, Gentle, Noticeable or True to life. If you like, set five topics such as slipping, bouncing or rain to Light, Medium or Strong one by one. All single values are there if you want them. Original means every vehicle drives exactly as it would without the mod.
 
-Since 1.2.0.0 the load counts: spring rate and damping each have a value for empty and one for fully loaded, and in between they are mixed by the load every wheel actually carries. A spring is built for its rated load and is therefore too firm when empty - that is exactly what this reproduces. Cab, seat and driver are held firmer out of the box so the view in the cab stands calmer, and accelerator and brake can be made lazier so a heavy machine feels like one.
+You will find all of it under ESC - General Settings - Driving Feel. A value takes effect right away.
 
-There is one more thing for multiplayer. Wheel physics runs on the server alone, and a client only ever receives a capped and smoothed wheel speed, so spinning wheels barely show. The mod sends the slip along from the server, so dust, dirt and the wheels themselves look like they do in single player. The switch sits under Multiplayer and is hidden in single player. It is off out of the box: that part is still beta, and feedback is welcome.
+Helpers always drive with the stock values, so lane, braking distance and working position stay exact.
 
-New in 1.4.0.0: front and rear axle have their own spring factors. With the front softer than the rear the machine dips when braking and when lifting a full bucket, and rocks on after a bump - vehicles with one axle are not affected. On top of that there is a ramp-up time for the hydraulics: arms, cylinders and flaps run up and coast down again instead of jumping to full speed in a single step. Where a vehicle's author filled that in, theirs is kept.
+In multiplayer an admin sets the server default. Every player can drive with values of their own, unless the admin turns that off. The server sends wheel speed, slip, suspension travel and engine braking along with the vehicle, so wheels, dust and engine sound match what it calculates. The mod must be in the same version on the server and with every player.
 
 Console: fgStatus, fgSet, fgReload
 
 Script mod, so PC and Mac only.
 
-A note on other mods: RealVehicleDynamics and Realistic Physics by RMark work on the same values - friction, cornering grip and suspension. Run one of them alongside this and the factors multiply, and afterwards neither mod finds its way back to the factory values. So please load only one of them.
+A note on other mods: RealVehicleDynamics and Realistic Physics by RMark work on the same values. Please load only one of them.
+
+Changelog 2.0.0.3:
+- simple menu: one choice is enough, all single values are optional
+- separate values for towing vehicles, trailers and implements
+- new: centre of gravity, inertia, drawbar load, coupling, sway damping
+- new: grip per axle, grip by ground and wetness
+- lower traction lets the driven wheels spin while pulling
+- fgStatus shows what the server uses for your own vehicle
+- helpers and other self-driving vehicles use the stock values
+- multiplayer: exact wheel state, admin switch for own values, changes are checked by the server
+- True to life: front suspension no longer runs out of travel
+- settings of older versions are taken over
 
 Latest version and bug reports: github.com/OGW-LBO/FS25_DrivingFeel]]></en>
         <de><![CDATA[Im Landwirtschafts-Simulator fährt jedes Fahrzeug wie auf Schienen. Diese Mod nimmt das ein Stück zurück.
 
-Sie ersetzt keine Fahrzeugwerte, sondern rechnet Faktoren auf die Reifen- und Federungswerte, die jedes Fahrzeug selbst mitbringt. Ein 90-PS-Traktor fühlt sich also weiterhin anders an als ein Großschlepper. Und weil die Mod an den Rädern ansetzt und nicht an den Fahrzeugdateien, erreicht sie auch die Fahrzeuge des Basisspiels, an die man sonst nicht herankommt.
+Sie ersetzt keine Fahrzeugwerte, sondern rechnet Faktoren auf die Werte, die jedes Fahrzeug selbst mitbringt. Ein 90-PS-Traktor fühlt sich also weiterhin anders an als ein Großschlepper. Sie setzt am Fahrzeug an und nicht an seinen Dateien, deshalb erreicht sie auch die Fahrzeuge des Basisspiels.
 
-Regler gibt es für Seitenführung (die Reifen schieben in der Kurve und am Hang früher zur Seite), Antrieb (die Räder drehen unter Last früher durch), Reibung (der Grip auf jedem Untergrund), Bremskraft sowie Federhärte und Dämpfung. Zugfahrzeuge und Anhänger sind dabei getrennt, denn zu wenig Seitenführung am Hänger lässt ihn hinter dem Traktor pendeln - ab Werk stehen die Anhänger deshalb auf Serie.
+Zugfahrzeuge, Anhänger und Anbaugeräte werden getrennt eingestellt:
+- Seitenführung, Antrieb, Reibung und Bremskraft
+- Federhärte und Dämpfung, jeweils für leer und für beladen
+- Höhe des Schwerpunkts und Massenträgheit
+- Stützlast, Steifigkeit der Kupplung und Pendeldämpfung für Anhänger und Anbaugeräte
 
-Wer nicht jeden einzelnen Regler anfassen will, nimmt eine der vier Voreinstellungen: Serie, Sanft, Deutlich oder Realistisch. Serie heißt, jedes Fahrzeug fährt genau wie ohne die Mod. Realistisch ist dabei keine Geschmacksfrage, sondern gerechnet: die Fahrzeuge des Spiels federn im Mittel mit 3,15 Hz, eine gefederte Traktor-Vorderachse liegt in Wirklichkeit bei 2,0 bis 2,5 Hz.
+Dazu kommen:
+- Grip und Federhärte für Vorder- und Hinterachse, für Unter- und Übersteuern
+- Grip auf Asphalt, Feldweg und Acker, und was davon bei Nässe übrig bleibt
+- trägere Pedale und eine Hydraulik, die anläuft und ausläuft
+- eine ruhigere Kabine
 
-Zu finden ist alles unter ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ein Wert wirkt sofort, auch auf Fahrzeuge, die schon draußen stehen. Im Mehrspieler gehören die Werte dem Server und nur ein Admin stellt sie, zusätzlich kann aber jeder Spieler eigene Werte einschalten, die dann nur für die Fahrzeuge gelten, in denen er selbst sitzt.
+Einstellen ist einfach: eine Auswahl genügt, Original, Sanft, Deutlich oder Realistisch. Wer mag, stellt fünf Themen wie Rutschen, Federn oder Regen einzeln auf Leicht, Mittel oder Stark. Alle Einzelwerte gibt es auf Wunsch dazu. Original heißt, jedes Fahrzeug fährt genau wie ohne die Mod.
 
-Seit 1.2.0.0 zählt die Last mit: Federhärte und Dämpfung haben je einen Wert für leer und einen für voll beladen, dazwischen wird nach der Last gemischt, die jedes Rad gerade trägt. Eine Feder ist für ihre Nennlast gebaut und leer deshalb zu hart - genau das lässt sich damit nachstellen. Kabine, Sitz und Fahrerfigur werden ab Werk straffer gehalten, damit das Bild in der Innenansicht ruhiger steht, und Gas und Bremse lassen sich träger stellen, damit eine schwere Maschine sich auch so anfühlt.
+Zu finden ist alles unter ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ein Wert wirkt sofort.
 
-Für den Mehrspieler kommt noch eine Sache dazu. Dort rechnet die Radphysik allein der Server, ein Client bekommt die Raddrehzahl nur gedeckelt und geglättet - durchdrehende Räder fallen deshalb kaum auf. Die Mod schickt den Schlupf vom Server nach, damit Staub, Dreck und Radbild wieder so aussehen wie im Einzelspieler. Der Schalter steht unter Mehrspieler und ist im Einzelspieler ausgeblendet. Ab Werk steht er aus: dieser Teil ist noch Beta, Rückmeldungen sind willkommen.
+Helfer fahren immer mit Originalwerten, damit Spur, Bremsweg und Arbeitsstellung genau bleiben.
 
-Neu in 1.4.0.0: Vorder- und Hinterachse haben eigene Federfaktoren. Steht vorn weicher als hinten, taucht die Maschine beim Bremsen und beim Heben einer vollen Schaufel ein und wippt nach dem Überfahren nach - einachsige Fahrzeuge bleiben unberührt. Dazu kommt eine Anlaufzeit für die Hydraulik: Arme, Zylinder und Klappen laufen an und wieder aus, statt in einem einzigen Rechenschritt auf Vollgeschwindigkeit zu springen. Was ein Fahrzeugautor dort selbst eingetragen hat, bleibt stehen.
+Im Mehrspieler stellt ein Admin die Server-Vorgabe ein. Jeder Spieler kann mit eigenen Werten fahren, solange der Admin das nicht abstellt. Der Server schickt Raddrehzahl, Schlupf, Federweg und Motorbremse mit dem Fahrzeug mit, damit Räder, Staub und Motorklang zu dem passen, was er rechnet. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.
 
 Konsole: fgStatus, fgSet, fgReload
 
 Skript-Mod, läuft daher nur auf PC und Mac.
 
-Hinweis zu anderen Mods: RealVehicleDynamics und Realistic Physics von RMark greifen an denselben Werten an - Reibung, Seitenführung und Federung. Läuft eine davon mit, multiplizieren sich die Faktoren, und hinterher findet keine der beiden Mods zu den Werkswerten zurück. Deshalb bitte immer nur eine davon laden.
+Hinweis zu anderen Mods: RealVehicleDynamics und Realistic Physics von RMark greifen an denselben Werten an. Bitte immer nur eine davon laden.
+
+Changelog 2.0.0.3:
+- einfaches Menü: eine Auswahl genügt, alle Einzelwerte sind freiwillig
+- getrennte Werte für Zugfahrzeuge, Anhänger und Anbaugeräte
+- neu: Schwerpunkt, Massenträgheit, Stützlast, Kupplung, Pendeldämpfung
+- neu: Grip je Achse, Grip nach Untergrund und Nässe
+- weniger Antrieb lässt die angetriebenen Räder beim Ziehen durchdrehen
+- fgStatus zeigt, was der Server für das eigene Fahrzeug benutzt
+- Helfer und andere selbstfahrende Fahrzeuge nutzen die Originalwerte
+- Mehrspieler: genauer Radzustand, Admin-Schalter für eigene Werte, der Server prüft jede Änderung
+- Realistisch: die Vorderachse schlägt nicht mehr durch
+- Einstellungen älterer Fassungen werden übernommen
 
 Aktuelle Fassung und Fehlermeldungen: github.com/OGW-LBO/FS25_DrivingFeel]]></de>
         <fr><![CDATA[Dans Farming Simulator, chaque véhicule roule comme sur des rails. Ce mod en reprend une partie.
 
-Il ne remplace aucune valeur de véhicule : il applique des facteurs aux valeurs de pneus et de suspension que chaque véhicule possède déjà. Un tracteur de 90 ch reste donc différent d'un gros tracteur. Et comme le mod agit sur les roues et non sur les fichiers de véhicule, il atteint aussi les véhicules du jeu de base, autrement inaccessibles.
+Il ne remplace aucune valeur : il applique des facteurs aux valeurs que chaque véhicule possède déjà. Un tracteur de 90 ch reste donc différent d'un gros tracteur. Il agit sur le véhicule et non sur ses fichiers, et atteint ainsi aussi les véhicules du jeu de base.
 
-Des curseurs existent pour l'adhérence latérale (les pneus glissent plus tôt en virage et en pente), la motricité (les roues patinent plus tôt en charge), la friction (l'adhérence sur tous les sols), la force de freinage, ainsi que la raideur et l'amortissement. Tracteurs et remorques sont séparés, car une adhérence latérale trop faible fait louvoyer la remorque derrière le tracteur - par défaut, les remorques restent donc à l'origine.
+Tracteurs, remorques et outils se règlent séparément :
+- adhérence latérale, motricité, friction et force de freinage
+- raideur et amortissement, à vide et en charge
+- hauteur du centre de gravité et inertie
+- charge sur la flèche, rigidité de l'attelage et amortissement du louvoiement pour remorques et outils
 
-Si vous préférez ne pas toucher à chaque curseur, prenez l'un des quatre préréglages : Origine, Léger, Marqué ou Réaliste. Origine signifie que chaque véhicule roule exactement comme sans le mod. Réaliste n'est pas affaire de goût mais de calcul : les véhicules du jeu oscillent en moyenne à 3,15 Hz, alors qu'un essieu avant suspendu de tracteur se situe en réalité entre 2,0 et 2,5 Hz.
+S'y ajoutent :
+- adhérence et raideur par essieu, pour le sous-virage et le survirage
+- adhérence sur asphalte, chemin et champ, et ce qu'il en reste sous la pluie
+- des pédales plus lentes et une hydraulique progressive
+- une cabine plus calme
 
-Tout se trouve sous ÉCHAP - Réglages généraux - Sensation De Conduite. Une valeur agit aussitôt, y compris sur les véhicules déjà présents. En multijoueur, les valeurs appartiennent au serveur et seul un administrateur les règle, mais chaque joueur peut en plus activer ses propres valeurs, qui ne s'appliquent alors qu'aux véhicules qu'il conduit lui-même.
+Le réglage est simple : un seul choix suffit, Origine, Léger, Marqué ou Réaliste. Si vous le souhaitez, cinq thèmes comme la glissade, la suspension ou la pluie se règlent un par un sur Faible, Moyen ou Fort. Toutes les valeurs restent accessibles. Origine signifie que chaque véhicule roule exactement comme sans le mod.
 
-Depuis la 1.2.0.0, la charge compte : la raideur et l'amortissement ont chacun une valeur à vide et une en charge complète, mélangées selon la charge que porte réellement chaque roue. Un ressort est conçu pour sa charge nominale et reste donc trop ferme à vide - c'est exactement ce que cela reproduit. La cabine, le siège et le conducteur sont tenus plus fermement d'origine pour que l'image dans la cabine reste plus calme, et l'accélérateur et le frein peuvent être rendus plus lents pour qu'une machine lourde en ait l'air.
+Tout se trouve sous ÉCHAP - Réglages généraux - Sensation De Conduite. Une valeur agit aussitôt.
 
-Une chose de plus pour le multijoueur. La physique des roues tourne uniquement sur le serveur et un client ne reçoit qu'une vitesse de roue plafonnée et lissée - le patinage se remarque donc à peine. Le mod transmet le patinage depuis le serveur, pour que la poussière, la boue et les roues retrouvent l'aspect du solo. L'interrupteur se trouve sous Multijoueur et reste masqué en solo. Il est désactivé d'origine : cette partie est encore en bêta, et les retours sont bienvenus.
+Les ouvriers roulent toujours avec les valeurs d'origine, pour garder trajectoire, distance de freinage et position de travail.
 
-Nouveau en 1.4.0.0 : l'essieu avant et l'essieu arrière ont leurs propres facteurs de ressort. Avec l'avant plus souple que l'arrière, la machine plonge au freinage et lors du levage d'un godet plein, et oscille après une bosse - les véhicules à un seul essieu ne sont pas concernés. S'y ajoute un temps de montée pour l'hydraulique : bras, vérins et volets démarrent et s'arrêtent progressivement au lieu de passer à pleine vitesse en un seul pas de calcul. Si l'auteur du véhicule l'a renseigné, le sien est conservé.
+En multijoueur, un administrateur règle les valeurs du serveur. Chaque joueur peut rouler avec ses propres valeurs, sauf si l'administrateur le désactive. Le serveur envoie vitesse des roues, patinage, débattement et frein moteur avec le véhicule, pour que roues, poussière et son moteur correspondent à son calcul. Le mod doit être dans la même version sur le serveur et chez chaque joueur.
 
 Console : fgStatus, fgSet, fgReload
 
 Mod de script, donc PC et Mac uniquement.
 
-À propos d'autres mods : RealVehicleDynamics et Realistic Physics de RMark agissent sur les mêmes valeurs - friction, adhérence latérale et suspension. Si l'un d'eux tourne en parallèle, les facteurs se multiplient, et ensuite aucun des deux ne retrouve les valeurs d'origine. N'en chargez donc qu'un seul.
+À propos d'autres mods : RealVehicleDynamics et Realistic Physics de RMark agissent sur les mêmes valeurs. N'en chargez qu'un seul.
+
+Changelog 2.0.0.3 :
+- menu simple : un seul choix suffit, toutes les valeurs sont facultatives
+- valeurs séparées pour tracteurs, remorques et outils
+- nouveau : centre de gravité, inertie, charge sur la flèche, attelage, amortissement du louvoiement
+- nouveau : adhérence par essieu, selon le sol et l'humidité
+- moins de motricité fait patiner les roues motrices en traction
+- fgStatus montre ce que le serveur utilise pour votre véhicule
+- les ouvriers et autres véhicules autonomes utilisent les valeurs d'origine
+- multijoueur : état exact des roues, option administrateur pour les valeurs personnelles, contrôle par le serveur
+- Réaliste : la suspension avant n'arrive plus en butée
+- les réglages des anciennes versions sont repris
 
 Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]></fr>
     </description>
@@ -85,19 +145,34 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
     <multiplayer supported="true"/>
 
     <extraSourceFiles>
-        <sourceFile filename="FahrGefuehl.lua"/>
-        <sourceFile filename="FGSettings.lua"/>
-        <sourceFile filename="FGSettingsEvent.lua"/>
-        <sourceFile filename="FGPlayerEvent.lua"/>
-        <sourceFile filename="FGSlip.lua"/>
-        <sourceFile filename="FGSlipEvent.lua"/>
-        <sourceFile filename="FGKabine.lua"/>
-        <sourceFile filename="FGPedal.lua"/>
-        <sourceFile filename="FGSettingsPage.lua"/>
-        <sourceFile filename="FGUIHelper.lua"/>
-        <sourceFile filename="FGMenuPage.lua"/>
-        <sourceFile filename="FGMod.lua"/>
+        <sourceFile filename="scripts/settings/SettingDefinitions.lua"/>
+        <sourceFile filename="scripts/settings/SettingPresets.lua"/>
+        <sourceFile filename="scripts/settings/SettingTopics.lua"/>
+        <sourceFile filename="scripts/settings/DrivingFeelSettings.lua"/>
+        <sourceFile filename="scripts/settings/SettingsStorage.lua"/>
+        <sourceFile filename="scripts/settings/SettingsConsole.lua"/>
+        <sourceFile filename="scripts/events/ServerSettingsEvent.lua"/>
+        <sourceFile filename="scripts/events/PersonalSettingsEvent.lua"/>
+        <sourceFile filename="scripts/events/VehicleStatusEvent.lua"/>
+        <sourceFile filename="scripts/vehicle/AutopilotMonitor.lua"/>
+        <sourceFile filename="scripts/vehicle/WheelTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/GroundTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/DriveTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/BodyTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/CouplingTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/HydraulicTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/PedalTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/CabSuspension.lua"/>
+        <sourceFile filename="scripts/vehicle/WheelSync.lua"/>
+        <sourceFile filename="scripts/gui/SimpleRows.lua"/>
+        <sourceFile filename="scripts/gui/SettingsPage.lua"/>
+        <sourceFile filename="scripts/gui/SettingsTab.lua"/>
+        <sourceFile filename="scripts/DrivingFeel.lua"/>
     </extraSourceFiles>
+
+    <specializations>
+        <specialization name="drivingFeel" className="DrivingFeelVehicle" filename="scripts/vehicle/DrivingFeelVehicle.lua"/>
+    </specializations>
 
     <l10n>
         <text name="fg_tabTitle">
@@ -112,39 +187,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Général</fr>
         </text>
         <text name="fg_sec_zug">
-            <en>Tractors and self-propelled machines</en>
-            <de>Zugfahrzeuge und selbstfahrende Maschinen</de>
+            <en>Towing vehicles and self-propelled machines</en>
+            <de>Zugfahrzeuge und Selbstfahrer</de>
             <fr>Tracteurs et automotrices</fr>
-        </text>
-        <text name="fg_sec_anhaenger">
-            <en>Trailers and implements</en>
-            <de>Anhänger und Geräte</de>
-            <fr>Remorques et outils</fr>
-        </text>
-        <text name="fg_sec_federung">
-            <en>Suspension (all vehicles)</en>
-            <de>Federung (alle Fahrzeuge)</de>
-            <fr>Suspension (tous les véhicules)</fr>
-        </text>
-        <text name="fg_sec_eigen">
-            <en>My own setting (multiplayer)</en>
-            <de>Meine Einstellung (Mehrspieler)</de>
-            <fr>Mon réglage (multijoueur)</fr>
-        </text>
-        <text name="fg_sec_eigen_zug">
-            <en>Mine: tractors and self-propelled machines</en>
-            <de>Meine: Zugfahrzeuge und selbstfahrende Maschinen</de>
-            <fr>Les miens : tracteurs et automotrices</fr>
-        </text>
-        <text name="fg_sec_eigen_anhaenger">
-            <en>Mine: trailers and implements</en>
-            <de>Meine: Anhänger und Geräte</de>
-            <fr>Les miens : remorques et outils</fr>
-        </text>
-        <text name="fg_sec_eigen_federung">
-            <en>Mine: suspension</en>
-            <de>Meine: Federung</de>
-            <fr>Les miens : suspension</fr>
         </text>
         <text name="fg_ui_eigenAktiv">
             <en>Use my own values</en>
@@ -157,25 +202,15 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Désactivé signifie que vous roulez avec le réglage du serveur comme tout le monde.</fr>
         </text>
         <text name="fg_ui_voreinstellungEigen_t">
-            <en>Sets your own sliders below at once. Stock means you drive as without the mod.</en>
-            <de>Setzt deine eigenen Regler darunter auf einmal. Serie heißt, du fährst wie ohne die Mod.</de>
-            <fr>Règle d'un coup vos propres curseurs ci-dessous. Origine signifie que vous roulez comme sans le mod.</fr>
+            <en>Sets your own values of all areas at once. Original means you drive as without the mod.</en>
+            <de>Setzt deine eigenen Werte aller Bereiche auf einmal. Original heißt, du fährst wie ohne die Mod.</de>
+            <fr>Règle d'un coup vos valeurs de tous les domaines. Origine signifie que vous conduisez comme sans le mod.</fr>
         </text>
 
         <text name="fg_sec_mp">
             <en>Multiplayer</en>
             <de>Mehrspieler</de>
             <fr>Multijoueur</fr>
-        </text>
-        <text name="fg_ui_mpSchlupf">
-            <en>Send wheel slip (beta)</en>
-            <de>Radschlupf übertragen (Beta)</de>
-            <fr>Transmettre le patinage (bêta)</fr>
-        </text>
-        <text name="fg_ui_mpSchlupf_t">
-            <en>Without it, other players barely see the wheels spin. The server sends a few values per second for it. Off out of the box, because a round with several players is still missing - switch it on if you want to try it and tell me how it went.</en>
-            <de>Ohne das sehen Mitspieler kaum, wenn Räder durchdrehen. Der Server schickt dafür ein paar Werte je Sekunde. Ab Werk aus, weil die Runde mit mehreren Spielern noch fehlt - wer mag, schaltet es ein und berichtet, wie es gelaufen ist.</de>
-            <fr>Sans cela, les autres joueurs voient à peine les roues patiner. Le serveur envoie quelques valeurs par seconde. Désactivé d'origine, faute d'une partie à plusieurs - activez-le si vous voulez l'essayer et dites-moi ce que cela donne.</fr>
         </text>
 
         <text name="fg_sec_meldungen">
@@ -201,9 +236,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Préréglage</fr>
         </text>
         <text name="fg_ui_voreinstellung_t">
-            <en>Sets every slider below at once. Stock means the mod does nothing.</en>
-            <de>Setzt alle Regler darunter auf einmal. Serie heißt, die Mod tut nichts.</de>
-            <fr>Règle d'un coup tous les curseurs ci-dessous. Origine signifie que le mod n'agit pas.</fr>
+            <en>Sets the values of all areas at once. Original means the mod does nothing.</en>
+            <de>Setzt die Werte aller Bereiche auf einmal. Original heißt, die Mod tut nichts.</de>
+            <fr>Règle d'un coup les valeurs de tous les domaines. Origine signifie que le mod ne fait rien.</fr>
         </text>
         <text name="fg_opt_eigene">
             <en>Custom</en>
@@ -211,8 +246,8 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Personnalisé</fr>
         </text>
         <text name="fg_opt_serie">
-            <en>Stock</en>
-            <de>Serie</de>
+            <en>Original</en>
+            <de>Original</de>
             <fr>Origine</fr>
         </text>
         <text name="fg_opt_sanft">
@@ -253,9 +288,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Motricité</fr>
         </text>
         <text name="fg_ui_antrieb_t">
-            <en>Below 1.00 the wheels spin earlier under load, for example on a cultivator.</en>
-            <de>Unter 1,00 drehen die Räder unter Last früher durch, etwa am Grubber.</de>
-            <fr>En dessous de 1,00, les roues patinent plus tôt en charge, par exemple au cultivateur.</fr>
+            <en>Below 1.00 the driven wheels spin earlier while pulling, for example on a cultivator. Braking is not affected.</en>
+            <de>Unter 1,00 drehen die angetriebenen Räder beim Ziehen früher durch, etwa am Grubber. Das Bremsen bleibt unverändert.</de>
+            <fr>En dessous de 1,00, les roues motrices patinent plus tôt en traction, par exemple au cultivateur. Le freinage reste inchangé.</fr>
         </text>
         <text name="fg_ui_antriebA_t">
             <en>Affects how a trailer rolls and how it follows under braking.</en>
@@ -337,9 +372,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
         </text>
 
         <text name="fg_ui_achseVorn">
-            <en>Front axle</en>
-            <de>Vorderachse</de>
-            <fr>Essieu avant</fr>
+            <en>Spring rate front</en>
+            <de>Federhärte vorn</de>
+            <fr>Raideur avant</fr>
         </text>
         <text name="fg_ui_achseVorn_t">
             <en>Below 1.00 the front dips when braking and when lifting a full bucket.</en>
@@ -347,25 +382,14 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>En dessous de 1,00, l'avant plonge au freinage et lors du levage d'un godet plein.</fr>
         </text>
         <text name="fg_ui_achseHinten">
-            <en>Rear axle</en>
-            <de>Hinterachse</de>
-            <fr>Essieu arrière</fr>
+            <en>Spring rate rear</en>
+            <de>Federhärte hinten</de>
+            <fr>Raideur arrière</fr>
         </text>
         <text name="fg_ui_achseHinten_t">
             <en>Above 1.00 the rear stays higher, so the pitching is more pronounced. Vehicles with one axle are not affected.</en>
             <de>Über 1,00 bleibt das Heck höher stehen, das Nicken wird dadurch deutlicher. Einachsige Fahrzeuge bleiben unberührt.</de>
             <fr>Au-dessus de 1,00, l'arrière reste plus haut et le tangage devient plus marqué. Les véhicules à un seul essieu ne sont pas concernés.</fr>
-        </text>
-
-        <text name="fg_sec_hydraulik">
-            <en>Hydraulics (all vehicles)</en>
-            <de>Hydraulik (alle Fahrzeuge)</de>
-            <fr>Hydraulique (tous les véhicules)</fr>
-        </text>
-        <text name="fg_sec_eigen_hydraulik">
-            <en>Mine: hydraulics</en>
-            <de>Meine: Hydraulik</de>
-            <fr>Les miens : hydraulique</fr>
         </text>
         <text name="fg_ui_armAnlauf">
             <en>Ramp-up time</en>
@@ -383,11 +407,6 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <de>Kabine und Sitz</de>
             <fr>Cabine et siège</fr>
         </text>
-        <text name="fg_sec_eigen_kabine">
-            <en>Mine: cab and seat</en>
-            <de>Meine: Kabine und Sitz</de>
-            <fr>Les miens : cabine et siège</fr>
-        </text>
         <text name="fg_ui_kabineAktiv">
             <en>Cab suspension</en>
             <de>Kabinenfederung</de>
@@ -395,7 +414,7 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
         </text>
         <text name="fg_ui_kabineAktiv_t">
             <en>On calms the view in the cab: the values below hold cab, seat and driver firmer than stock. Off lets all three move exactly as they do without the mod.</en>
-            <de>An beruhigt das Bild in der Kabine: die Werte darunter halten Kabine, Sitz und Fahrer straffer als Serie. Aus lässt alle drei genau so federn wie ohne die Mod.</de>
+            <de>An beruhigt das Bild in der Kabine: die Werte darunter halten Kabine, Sitz und Fahrer straffer als im Original. Aus lässt alle drei genau so federn wie ohne die Mod.</de>
             <fr>Activé calme l'image dans la cabine : les valeurs ci-dessous tiennent la cabine, le siège et le conducteur plus fermement qu'à l'origine. Désactivé, les trois bougent comme sans le mod.</fr>
         </text>
         <text name="fg_ui_kabineWeg">
@@ -428,17 +447,6 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <de>Über 1,00 schluckt die Kabine einen Stoß schneller weg, darunter wippt sie länger nach.</de>
             <fr>Au-dessus de 1,00, la cabine absorbe le choc plus vite ; en dessous, elle balance plus longtemps.</fr>
         </text>
-
-        <text name="fg_sec_pedale">
-            <en>Accelerator and brake</en>
-            <de>Gas und Bremse</de>
-            <fr>Accélérateur et frein</fr>
-        </text>
-        <text name="fg_sec_eigen_pedale">
-            <en>Mine: accelerator and brake</en>
-            <de>Meine: Gas und Bremse</de>
-            <fr>Les miens : accélérateur et frein</fr>
-        </text>
         <text name="fg_ui_pedal">
             <en>Pedal response</en>
             <de>Pedalverlauf</de>
@@ -456,9 +464,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Écrire les détails dans le journal</fr>
         </text>
         <text name="fg_ui_debug_t">
-            <en>Logs how many wheels were set on every change.</en>
-            <de>Schreibt bei jedem neuen Wert mit, wie viele Räder gesetzt wurden.</de>
-            <fr>Note à chaque modification combien de roues ont été réglées.</fr>
+            <en>Logs the class, driver and preset of every vehicle whose values are set.</en>
+            <de>Schreibt zu jedem Fahrzeug, dessen Werte gesetzt werden, Klasse, Fahrer und Voreinstellung mit.</de>
+            <fr>Note la classe, le conducteur et le préréglage de chaque véhicule dont les valeurs sont réglées.</fr>
         </text>
 
         <text name="fg_opt_aus">
@@ -472,8 +480,8 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Activé</fr>
         </text>
         <text name="fg_opt_serienwert">
-            <en>(stock)</en>
-            <de>(Serie)</de>
+            <en>(original)</en>
+            <de>(Original)</de>
             <fr>(origine)</fr>
         </text>
 
@@ -488,8 +496,8 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Régler le comportement routier</fr>
         </text>
         <text name="fg_help_intro">
-            <en>Every value is a factor on what the vehicle already brings along. 1.00 means stock. The settings apply to every vehicle, including the ones from the base game.</en>
-            <de>Jeder Wert ist ein Faktor auf das, was das Fahrzeug selbst mitbringt. 1,00 bedeutet Serie. Die Einstellungen gelten für jedes Fahrzeug, auch für die des Basisspiels.</de>
+            <en>Every value is a factor on what the vehicle already brings along. 1.00 means original. The settings apply to every vehicle, including the ones from the base game.</en>
+            <de>Jeder Wert ist ein Faktor auf das, was das Fahrzeug selbst mitbringt. 1,00 bedeutet Original. Die Einstellungen gelten für jedes Fahrzeug, auch für die des Basisspiels.</de>
             <fr>Chaque valeur est un facteur appliqué à ce que le véhicule possède déjà. 1,00 correspond à l'origine. Les réglages valent pour tous les véhicules, y compris ceux du jeu de base.</fr>
         </text>
         <text name="fg_help_reglerTitle">
@@ -498,9 +506,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Où le trouver</fr>
         </text>
         <text name="fg_help_regler">
-            <en>ESC - General Settings - Driving Feel. A value takes effect at once, including on vehicles already standing out in the world. In multiplayer the upper sliders are the server default and only an admin sets them; under them everyone has their own, which apply to the vehicles that player is sitting in.</en>
-            <de>ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ein Wert wirkt sofort, auch auf Fahrzeuge, die schon draußen stehen. Im Mehrspieler sind die oberen Regler die Server-Vorgabe, die nur ein Admin setzt; darunter hat jeder seine eigenen, die für die Fahrzeuge gelten, in denen er selbst sitzt.</de>
-            <fr>ÉCHAP - Réglages généraux - Sensation De Conduite. Une valeur agit aussitôt, y compris sur les véhicules déjà présents. En multijoueur, les curseurs du haut sont le réglage du serveur, que seul un administrateur modifie ; en dessous, chacun a les siens, valables pour les véhicules qu'il conduit.</fr>
+            <en>ESC - General Settings - Driving Feel. One choice at the top is enough: Original, Gentle, Noticeable or True to life. Below it, five topics can be set to Original, Light, Medium or Strong one by one. It takes effect at once, including on vehicles already standing out in the world. Show all single values opens every value for fine tuning, sorted by area.</en>
+            <de>ESC - Allgemeine Einstellungen - Fahr-Gefühl. Eine einzige Auswahl genügt: Original, Sanft, Deutlich oder Realistisch. Darunter lassen sich fünf Themen einzeln auf Original, Leicht, Mittel oder Stark stellen. Es wirkt sofort, auch auf Fahrzeuge, die schon draußen stehen. Alle Einzelwerte zeigen öffnet jeden Wert zum Feineinstellen, nach Bereichen sortiert.</de>
+            <fr>ÉCHAP - Réglages généraux - Sensation De Conduite. Un seul choix suffit : Origine, Léger, Marqué ou Réaliste. En dessous, cinq thèmes se règlent un par un sur Origine, Faible, Moyen ou Fort. L'effet est immédiat, y compris sur les véhicules déjà présents. Afficher toutes les valeurs ouvre chaque valeur pour un réglage fin, par domaine.</fr>
         </text>
         <text name="fg_help_lastTitle">
             <en>Empty and loaded</en>
@@ -509,7 +517,7 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
         </text>
         <text name="fg_help_last">
             <en>The suspension has two values, one for empty and one for fully loaded. In between they are mixed by the load each wheel actually carries, measured against the load the tyre was built for. A real spring is designed for its rated load and is therefore too firm when empty, so an empty value below 1.00 together with a loaded value above it comes close to the real thing. Cab and seat have their own three values, set to calm things down out of the box. The pedals are at stock with 1.00. In the True to life preset the suspension is worked out rather than guessed: 0.60 brings the vehicles' ride frequency from 3.15 down to 2.44 Hz, which matches a suspended tractor front axle. The loaded value is twice as high so the frequency stays put at double the load, and damping follows with the square root so the character is kept.</en>
-            <de>Die Federung hat zwei Werte, einen für leer und einen für voll beladen. Dazwischen wird nach der Last gemischt, die jedes Rad gerade trägt, gemessen an der Last, für die der Reifen gebaut ist. Eine echte Feder ist für ihre Nennlast ausgelegt und leer deshalb zu hart - ein Leerwert unter 1,00 und ein Vollwert darüber kommen dem nahe. Kabine und Sitz haben eigene drei Werte, die ab Werk auf Beruhigung stehen. Die Pedale stehen mit 1,00 auf Serie. Bei der Voreinstellung Realistisch ist die Federung gerechnet statt geschätzt: 0,60 bringt die Eigenfrequenz der Fahrzeuge von 3,15 auf 2,44 Hz, was einer gefederten Traktor-Vorderachse entspricht. Der Vollwert ist doppelt so hoch, damit die Frequenz bei doppelter Last gleich bleibt, und die Dämpfung folgt jeweils mit der Wurzel, damit die Charakteristik erhalten bleibt.</de>
+            <de>Die Federung hat zwei Werte, einen für leer und einen für voll beladen. Dazwischen wird nach der Last gemischt, die jedes Rad gerade trägt, gemessen an der Last, für die der Reifen gebaut ist. Eine echte Feder ist für ihre Nennlast ausgelegt und leer deshalb zu hart - ein Leerwert unter 1,00 und ein Vollwert darüber kommen dem nahe. Kabine und Sitz haben eigene drei Werte, die ab Werk auf Beruhigung stehen. Die Pedale stehen mit 1,00 auf Original. Bei der Voreinstellung Realistisch ist die Federung gerechnet statt geschätzt: 0,60 bringt die Eigenfrequenz der Fahrzeuge von 3,15 auf 2,44 Hz, was einer gefederten Traktor-Vorderachse entspricht. Der Vollwert ist doppelt so hoch, damit die Frequenz bei doppelter Last gleich bleibt, und die Dämpfung folgt jeweils mit der Wurzel, damit die Charakteristik erhalten bleibt.</de>
             <fr>La suspension a deux valeurs, une à vide et une en charge complète. Entre les deux, elles sont mélangées selon la charge que porte réellement chaque roue, rapportée à la charge pour laquelle le pneu a été conçu. Un ressort réel est dimensionné pour sa charge nominale et reste donc trop ferme à vide : une valeur à vide sous 1,00 et une valeur en charge au-dessus s'en approchent. La cabine et le siège ont leurs trois propres valeurs, réglées d'origine pour calmer l'image. Les pédales sont à l'origine avec 1,00. Dans le préréglage Réaliste, la suspension est calculée et non estimée : 0,60 ramène la fréquence propre des véhicules de 3,15 à 2,44 Hz, ce qui correspond à un essieu avant suspendu de tracteur. La valeur en charge est double pour que la fréquence reste la même au double de la charge, et l'amortissement suit par la racine carrée afin de conserver le caractère.</fr>
         </text>
 
@@ -531,7 +539,7 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
         </text>
         <text name="fg_help_kabine">
             <en>With the game's camera suspension switched on, the view in the cab hangs on the cab suspension and copies every movement - but only on vehicles whose builder set that up, which is why one tractor shakes and the next does not. In multiplayer it shows more, because there the suspension is driven by the steps in the position updates rather than by the road. That is why cab, seat and driver are held firmer than stock out of the box: more spring rate, more damping, shorter travel. Anyone who wants more movement instead turns the first two below 1.00 and the travel above it.</en>
-            <de>Steht die Kamerafederung des Spiels an, hängt das Bild in der Kabine an der Kabinenfederung und macht jede Bewegung mit - allerdings nur bei Fahrzeugen, deren Erbauer das so eingetragen hat, weshalb der eine Traktor wackelt und der nächste nicht. Im Mehrspieler fällt es stärker auf, weil die Federung dort von den Stufen der Positionsübertragung angeregt wird und nicht von der Fahrbahn. Darum werden Kabine, Sitz und Fahrer ab Werk straffer gehalten als Serie: mehr Federhärte, mehr Dämpfung, kürzerer Weg. Wer stattdessen mehr Bewegung will, stellt die ersten beiden unter 1,00 und den Weg darüber.</de>
+            <de>Steht die Kamerafederung des Spiels an, hängt das Bild in der Kabine an der Kabinenfederung und macht jede Bewegung mit - allerdings nur bei Fahrzeugen, deren Erbauer das so eingetragen hat, weshalb der eine Traktor wackelt und der nächste nicht. Im Mehrspieler fällt es stärker auf, weil die Federung dort von den Stufen der Positionsübertragung angeregt wird und nicht von der Fahrbahn. Darum werden Kabine, Sitz und Fahrer ab Werk straffer gehalten als im Original: mehr Federhärte, mehr Dämpfung, kürzerer Weg. Wer stattdessen mehr Bewegung will, stellt die ersten beiden unter 1,00 und den Weg darüber.</de>
             <fr>Si la suspension de caméra du jeu est activée, l'image dans la cabine est accrochée à la suspension de cabine et suit chaque mouvement - mais seulement sur les véhicules dont le créateur l'a prévu, d'où le fait qu'un tracteur tremble et pas le suivant. En multijoueur, cela se remarque davantage, car la suspension y est excitée par les paliers de la transmission de position et non par la route. C'est pourquoi la cabine, le siège et le conducteur sont tenus plus fermement qu'à l'origine : plus de raideur, plus d'amortissement, moins de course. Qui veut au contraire plus de mouvement place les deux premières sous 1,00 et la course au-dessus.</fr>
         </text>
 
@@ -541,9 +549,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>En multijoueur</fr>
         </text>
         <text name="fg_help_mp">
-            <en>Wheel physics runs on the server alone. A client only receives a capped and smoothed wheel speed and therefore hardly sees a wheel spin. With wheel slip switched on, the server sends the slip it works out itself, and dust, dirt and the wheels look like they do in single player. The mod has to be on the server and with every player for that. The switch is off out of the box: this part has not been through a round with several players yet, so treat it as beta and report what you see.</en>
-            <de>Die Radphysik rechnet allein der Server. Ein Client bekommt die Raddrehzahl nur gedeckelt und geglättet und sieht deshalb kaum, wenn ein Rad durchdreht. Mit eingeschaltetem Radschlupf schickt der Server den Schlupf nach, den er selbst ausrechnet, und Staub, Dreck und Radbild sehen wieder aus wie im Einzelspieler. Dazu muss die Mod auf dem Server und bei jedem Mitspieler liegen. Der Schalter steht ab Werk aus: eine Runde mit mehreren Spielern hat der Teil noch nicht hinter sich, er ist also Beta - Rückmeldungen gern.</de>
-            <fr>La physique des roues tourne uniquement sur le serveur. Un client ne reçoit qu'une vitesse de roue plafonnée et lissée et voit donc à peine une roue patiner. Avec le patinage activé, le serveur transmet la valeur qu'il calcule lui-même, et la poussière, la boue et les roues retrouvent l'aspect du solo. Pour cela, le mod doit être présent sur le serveur et chez chaque joueur. L'interrupteur est désactivé d'origine : cette partie n'a pas encore vécu une partie à plusieurs, elle est donc en bêta - vos retours sont bienvenus.</fr>
+            <en>Wheel physics runs on the server alone. The server default is set by an admin. Every player can switch to Only me at the top and choose for themselves, unless the admin has turned that off. The exact wheel state, with speed, slip, suspension travel and engine braking, travels along with the normal vehicle updates, so wheels, dust and engine sound match what the server calculates. What remains is the delay of the connection. The mod has to be in the same version on the server and with every player.</en>
+            <de>Die Radphysik rechnet allein der Server. Die Server-Vorgabe stellt ein Admin ein. Jeder Spieler kann oben auf Nur für mich umschalten und selbst wählen, solange der Admin das nicht abgestellt hat. Der genaue Radzustand mit Drehzahl, Schlupf, Federweg und Motorbremse reist mit den normalen Fahrzeugdaten mit, dadurch passen Räder, Staub und Motorklang zu dem, was der Server rechnet. Was bleibt, ist die Laufzeit der Verbindung. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.</de>
+            <fr>La physique des roues tourne uniquement sur le serveur. Un administrateur règle les valeurs du serveur. Chaque joueur peut passer à Moi seul en haut et choisir lui-même, sauf si l'administrateur l'a désactivé. L'état exact des roues, avec vitesse, patinage, débattement et frein moteur, voyage avec les mises à jour normales, ainsi roues, poussière et son moteur correspondent au calcul du serveur. Reste le délai de la connexion. Le mod doit être dans la même version sur le serveur et chez chaque joueur.</fr>
         </text>
 
         <text name="fg_help_tippsTitle">
@@ -552,15 +560,406 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Un bon point de départ</fr>
         </text>
         <text name="fg_help_tipps">
-            <en>Start with the Gentle preset and drive a stretch you know well. If you want more, go to Noticeable or True to life, or set a single slider and drive the same stretch again. Cornering grip and spring rate are what you feel first. Leave the trailer values at 1.00 until the tractors suit you.</en>
-            <de>Mit der Voreinstellung Sanft anfangen und eine Strecke fahren, die man kennt. Wer mehr will, geht auf Deutlich oder Realistisch oder stellt einen einzelnen Regler und fährt dieselbe Strecke noch einmal. Am ehesten merkt man Seitenführung und Federhärte. Die Werte für Anhänger auf 1,00 lassen, bis die Zugfahrzeuge passen.</de>
-            <fr>Commencez par le préréglage Léger et roulez sur un trajet que vous connaissez. Pour aller plus loin, passez à Marqué ou Réaliste, ou réglez un seul curseur et refaites le même trajet. C'est l'adhérence latérale et la raideur que l'on sent le plus vite. Laissez les valeurs des remorques à 1,00 tant que les tracteurs ne vous conviennent pas.</fr>
+            <en>Gentle is set from the start, so you can simply drive off. If you want more, go to Noticeable or True to life. If only one thing bothers you, for example wheels that spin too often, turn down just that topic. Choose a stretch you know well to compare.</en>
+            <de>Sanft ist von Anfang an eingestellt, du kannst also einfach losfahren. Wer mehr will, geht auf Deutlich oder Realistisch. Stört dich nur eine Sache, zum Beispiel zu oft durchdrehende Räder, stell nur dieses Thema zurück. Zum Vergleichen am besten eine Strecke fahren, die du kennst.</de>
+            <fr>Léger est réglé dès le départ, il suffit de rouler. Pour aller plus loin, prenez Marqué ou Réaliste. Si une seule chose vous gêne, par exemple des roues qui patinent trop, baissez uniquement ce thème. Pour comparer, prenez un trajet que vous connaissez.</fr>
+        </text>
+
+        <text name="fg_sec_selection">
+            <en>Selection</en>
+            <de>Auswahl</de>
+            <fr>Sélection</fr>
+        </text>
+        <text name="fg_sec_trailer">
+            <en>Trailers</en>
+            <de>Anhänger</de>
+            <fr>Remorques</fr>
+        </text>
+        <text name="fg_sec_implement">
+            <en>Implements</en>
+            <de>Anbaugeräte</de>
+            <fr>Outils</fr>
+        </text>
+        <text name="fg_sec_axles">
+            <en>Front and rear axle</en>
+            <de>Vorder- und Hinterachse</de>
+            <fr>Essieux avant et arrière</fr>
+        </text>
+        <text name="fg_sec_ground">
+            <en>Ground and wetness</en>
+            <de>Untergrund und Nässe</de>
+            <fr>Sol et humidité</fr>
+        </text>
+        <text name="fg_sec_controls">
+            <en>Pedals and hydraulics</en>
+            <de>Pedale und Hydraulik</de>
+            <fr>Pédales et hydraulique</fr>
+        </text>
+        <text name="fg_sec_simple">
+            <en>Driving behaviour</en>
+            <de>Fahrverhalten</de>
+            <fr>Comportement routier</fr>
+        </text>
+        <text name="fg_sec_view">
+            <en>For experts</en>
+            <de>Für Fortgeschrittene</de>
+            <fr>Pour les experts</fr>
+        </text>
+        <text name="fg_ui_behaviour">
+            <en>How should it drive?</en>
+            <de>Wie soll es sich fahren?</de>
+            <fr>Quelle conduite ?</fr>
+        </text>
+        <text name="fg_ui_behaviour_server">
+            <en>You drive with what is set on the server, like everyone else.</en>
+            <de>Du fährst mit dem, was auf dem Server eingestellt ist, wie alle anderen.</de>
+            <fr>Vous roulez avec les réglages du serveur, comme tout le monde.</fr>
+        </text>
+        <text name="fg_ui_behaviour_stock">
+            <en>Every vehicle drives exactly as it does without the mod.</en>
+            <de>Jedes Fahrzeug fährt genau wie ohne die Mod.</de>
+            <fr>Chaque véhicule roule exactement comme sans le mod.</fr>
+        </text>
+        <text name="fg_ui_behaviour_gentle">
+            <en>A little more life in the suspension and steering. Good to start with, hardly needs getting used to.</en>
+            <de>Etwas mehr Leben in Federung und Lenkung. Gut für den Anfang, braucht kaum Eingewöhnung.</de>
+            <fr>Un peu plus de vie dans la suspension et la direction. Idéal pour commencer, presque sans adaptation.</fr>
+        </text>
+        <text name="fg_ui_behaviour_noticeable">
+            <en>You feel every bend and every load: tyres slip sooner, trailers push more.</en>
+            <de>Du spürst jede Kurve und jede Last: Reifen rutschen früher, Anhänger schieben stärker.</de>
+            <fr>Chaque virage et chaque charge se sentent : les pneus glissent plus tôt, les remorques poussent davantage.</fr>
+        </text>
+        <text name="fg_ui_behaviour_realistic">
+            <en>Heavy machines that roll, brake and start slowly. Calls for careful driving on slopes and in the wet.</en>
+            <de>Schwere Maschinen, die wanken und träge reagieren. Verlangt vorsichtiges Fahren am Hang und bei Nässe.</de>
+            <fr>Des machines lourdes, qui penchent et réagissent lentement. Demande de la prudence en pente et sous la pluie.</fr>
+        </text>
+        <text name="fg_ui_behaviour_custom">
+            <en>Your own mix. Choosing another entry replaces it.</en>
+            <de>Deine eigene Mischung. Wählst du etwas anderes, wird sie ersetzt.</de>
+            <fr>Votre propre mélange. Choisir une autre entrée le remplace.</fr>
+        </text>
+        <text name="fg_topic_tyres">
+            <en>Slipping and wheel spin</en>
+            <de>Rutschen und Durchdrehen</de>
+            <fr>Glissade et patinage</fr>
+        </text>
+        <text name="fg_topic_tyres_t">
+            <en>The stronger, the sooner the vehicle slides in bends and the wheels spin when pulling hard.</en>
+            <de>Je stärker, desto eher rutscht das Fahrzeug in Kurven und drehen die Räder beim schweren Ziehen durch.</de>
+            <fr>Plus c'est fort, plus le véhicule glisse en virage et plus les roues patinent en forte traction.</fr>
+        </text>
+        <text name="fg_topic_body">
+            <en>Bouncing and leaning</en>
+            <de>Federn und Neigen</de>
+            <fr>Suspension et roulis</fr>
+        </text>
+        <text name="fg_topic_body_t">
+            <en>The stronger, the more the vehicle bounces on bumps and leans in bends and on slopes.</en>
+            <de>Je stärker, desto mehr federt das Fahrzeug auf Wellen und neigt sich in Kurven und am Hang.</de>
+            <fr>Plus c'est fort, plus le véhicule rebondit sur les bosses et penche en virage et en pente.</fr>
+        </text>
+        <text name="fg_topic_ground">
+            <en>Field and rain</en>
+            <de>Acker und Regen</de>
+            <fr>Champ et pluie</fr>
+        </text>
+        <text name="fg_topic_ground_t">
+            <en>The stronger, the less grip is left on tracks and fields and when it is wet.</en>
+            <de>Je stärker, desto weniger Halt gibt es auf Feldwegen, auf dem Acker und bei Nässe.</de>
+            <fr>Plus c'est fort, moins il reste d'adhérence sur les chemins, dans les champs et par temps humide.</fr>
+        </text>
+        <text name="fg_topic_controls">
+            <en>Slow pedals and loader</en>
+            <de>Träge Pedale und Frontlader</de>
+            <fr>Pédales et chargeur plus lents</fr>
+        </text>
+        <text name="fg_topic_controls_t">
+            <en>The stronger, the more gently throttle, brake, front loader and flaps start and stop.</en>
+            <de>Je stärker, desto weicher setzen Gas, Bremse, Frontlader und Klappen ein und wieder aus.</de>
+            <fr>Plus c'est fort, plus l'accélérateur, le frein, le chargeur et les volets démarrent et s'arrêtent en douceur.</fr>
+        </text>
+        <text name="fg_topic_cab">
+            <en>Calmer cab</en>
+            <de>Ruhigere Kabine</de>
+            <fr>Cabine plus calme</fr>
+        </text>
+        <text name="fg_topic_cab_t">
+            <en>The stronger, the less the view in the cab shakes. Only for vehicles with a suspended cab.</en>
+            <de>Je stärker, desto weniger wackelt das Bild in der Kabine. Nur bei Fahrzeugen mit gefederter Kabine.</de>
+            <fr>Plus c'est fort, moins l'image tremble dans la cabine. Seulement pour les véhicules à cabine suspendue.</fr>
+        </text>
+        <text name="fg_opt_light">
+            <en>Light</en>
+            <de>Leicht</de>
+            <fr>Faible</fr>
+        </text>
+        <text name="fg_opt_medium">
+            <en>Medium</en>
+            <de>Mittel</de>
+            <fr>Moyen</fr>
+        </text>
+        <text name="fg_opt_strong">
+            <en>Strong</en>
+            <de>Stark</de>
+            <fr>Fort</fr>
+        </text>
+        <text name="fg_opt_likeServer">
+            <en>Same as server</en>
+            <de>Wie der Server</de>
+            <fr>Comme le serveur</fr>
+        </text>
+        <text name="fg_ui_view">
+            <en>Show all single values</en>
+            <de>Alle Einzelwerte zeigen</de>
+            <fr>Afficher toutes les valeurs</fr>
+        </text>
+        <text name="fg_ui_view_t">
+            <en>For fine tuning. You do not need this to enjoy the mod.</en>
+            <de>Zum Feineinstellen. Für den normalen Spielspaß brauchst du das nicht.</de>
+            <fr>Pour un réglage fin. Inutile pour profiter du mod.</fr>
+        </text>
+        <text name="fg_ui_scope_server">
+            <en>Applies to all players who have not chosen anything of their own.</en>
+            <de>Gilt für alle Spieler, die nichts Eigenes gewählt haben.</de>
+            <fr>Vaut pour tous les joueurs qui n'ont rien choisi eux-mêmes.</fr>
+        </text>
+        <text name="fg_ui_scope_serverLocked">
+            <en>Only an admin can change this. Choose Only me for settings of your own.</en>
+            <de>Das kann nur ein Admin ändern. Für eigene Einstellungen wähle Nur für mich.</de>
+            <fr>Seul un administrateur peut le modifier. Choisissez Moi seul pour vos propres réglages.</fr>
+        </text>
+        <text name="fg_ui_scope_personal">
+            <en>Only applies to vehicles you are driving yourself. The others do not notice.</en>
+            <de>Gilt nur für Fahrzeuge, die du selbst fährst. Für die anderen ändert sich nichts.</de>
+            <fr>Ne vaut que pour les véhicules que vous conduisez. Rien ne change pour les autres.</fr>
+        </text>
+        <text name="fg_ui_scope_personalLocked">
+            <en>The admin has switched off settings of your own. The server setting applies.</en>
+            <de>Der Admin hat eigene Einstellungen abgeschaltet. Es gilt die Einstellung des Servers.</de>
+            <fr>L'administrateur a désactivé les réglages personnels. Ceux du serveur s'appliquent.</fr>
+        </text>
+        <text name="fg_ui_scope">
+            <en>Applies to</en>
+            <de>Gilt für</de>
+            <fr>Vaut pour</fr>
+        </text>
+        <text name="fg_opt_scopeServer">
+            <en>Everyone (server)</en>
+            <de>Alle (Server)</de>
+            <fr>Tous (serveur)</fr>
+        </text>
+        <text name="fg_opt_scopePersonal">
+            <en>Only me</en>
+            <de>Nur für mich</de>
+            <fr>Moi seul</fr>
+        </text>
+        <text name="fg_ui_area">
+            <en>Area</en>
+            <de>Bereich</de>
+            <fr>Domaine</fr>
+        </text>
+        <text name="fg_ui_area_t">
+            <en>Choose which settings are shown below.</en>
+            <de>Wählt, welche Einstellungen darunter stehen.</de>
+            <fr>Choisit les réglages affichés ci-dessous.</fr>
+        </text>
+        <text name="fg_ui_massHeight">
+            <en>Height of the centre of gravity</en>
+            <de>Höhe des Schwerpunkts</de>
+            <fr>Hauteur du centre de gravité</fr>
+        </text>
+        <text name="fg_ui_massHeight_t">
+            <en>Higher up, the body leans further in bends and on slopes and tips over sooner. The weight stays the same.</en>
+            <de>Weiter oben neigt sich der Aufbau in Kurven und am Hang stärker und kippt früher. Das Gewicht bleibt gleich.</de>
+            <fr>Plus haut, la caisse penche davantage en virage et en pente et se renverse plus tôt. Le poids ne change pas.</fr>
+        </text>
+        <text name="fg_ui_inertia">
+            <en>Inertia</en>
+            <de>Massenträgheit</de>
+            <fr>Inertie</fr>
+        </text>
+        <text name="fg_ui_inertia_t">
+            <en>Above 1.00 the body takes longer to start turning, pitching and rolling, and longer to stop again.</en>
+            <de>Über 1,00 braucht der Aufbau länger, bis er dreht, nickt und wankt, und ebenso länger, bis er damit aufhört.</de>
+            <fr>Au-dessus de 1,00, la caisse met plus de temps à tourner, tanguer et rouler, et plus de temps à s'arrêter.</fr>
+        </text>
+        <text name="fg_ui_drawbarLoad">
+            <en>Drawbar load</en>
+            <de>Stützlast</de>
+            <fr>Charge sur la flèche</fr>
+        </text>
+        <text name="fg_ui_drawbarLoad_t">
+            <en>Moves the centre of gravity towards the coupling: more weight on the rear axle of the tractor, less sway. Only for what is pulled on a drawbar.</en>
+            <de>Rückt den Schwerpunkt zur Kupplung hin: mehr Gewicht auf der Hinterachse des Traktors, weniger Pendeln. Nur für Gezogenes an einer Deichsel.</de>
+            <fr>Avance le centre de gravité vers l'attelage : plus de poids sur l'essieu arrière du tracteur, moins de louvoiement. Uniquement pour ce qui est tiré par une flèche.</fr>
+        </text>
+        <text name="fg_ui_coupling">
+            <en>Stiffness of the coupling</en>
+            <de>Steifigkeit der Kupplung</de>
+            <fr>Rigidité de l'attelage</fr>
+        </text>
+        <text name="fg_ui_coupling_t">
+            <en>Below 1.00 drawbar and linkage give way more. Only for couplings whose author gave them a spring, rigid ones stay rigid.</en>
+            <de>Unter 1,00 geben Deichsel und Hubwerk stärker nach. Nur bei Kupplungen, denen der Erbauer eine Feder gegeben hat, starre bleiben starr.</de>
+            <fr>En dessous de 1,00, la flèche et le relevage cèdent davantage. Uniquement si l'auteur a prévu un ressort, les attelages rigides le restent.</fr>
+        </text>
+        <text name="fg_ui_swayDamping">
+            <en>Sway damping</en>
+            <de>Pendeldämpfung</de>
+            <fr>Amortissement du louvoiement</fr>
+        </text>
+        <text name="fg_ui_swayDamping_t">
+            <en>Calms swaying and rocking. High values make the vehicle turn in lazily.</en>
+            <de>Beruhigt Pendeln und Schaukeln. Hohe Werte lassen das Fahrzeug träge einlenken.</de>
+            <fr>Calme le louvoiement et le balancement. Des valeurs élevées rendent l'entrée en virage paresseuse.</fr>
+        </text>
+        <text name="fg_ui_frontLateral">
+            <en>Cornering grip front</en>
+            <de>Seitenführung vorn</de>
+            <fr>Adhérence latérale avant</fr>
+        </text>
+        <text name="fg_ui_frontLateral_t">
+            <en>Less than at the rear: the vehicle pushes straight on over the front wheels (understeer). Multiplies with the cornering grip of the towing vehicle.</en>
+            <de>Weniger als hinten: Das Fahrzeug schiebt über die Vorderräder geradeaus (Untersteuern). Wird mit der Seitenführung des Zugfahrzeugs malgenommen.</de>
+            <fr>Moins qu'à l'arrière : le véhicule tire tout droit (sous-virage). Multiplie l'adhérence latérale du tracteur.</fr>
+        </text>
+        <text name="fg_ui_rearLateral">
+            <en>Cornering grip rear</en>
+            <de>Seitenführung hinten</de>
+            <fr>Adhérence latérale arrière</fr>
+        </text>
+        <text name="fg_ui_rearLateral_t">
+            <en>Less than at the front: the rear swings out (oversteer). Axles in between get a value in between.</en>
+            <de>Weniger als vorn: Das Heck kommt herum (Übersteuern). Achsen dazwischen bekommen einen Wert dazwischen.</de>
+            <fr>Moins qu'à l'avant : l'arrière décroche (survirage). Les essieux intermédiaires reçoivent une valeur intermédiaire.</fr>
+        </text>
+        <text name="fg_ui_frontTraction">
+            <en>Traction front</en>
+            <de>Antrieb vorn</de>
+            <fr>Motricité avant</fr>
+        </text>
+        <text name="fg_ui_frontTraction_t">
+            <en>Below 1.00 the front wheels spin earlier when pulling.</en>
+            <de>Unter 1,00 drehen die Vorderräder beim Ziehen früher durch.</de>
+            <fr>En dessous de 1,00, les roues avant patinent plus tôt en traction.</fr>
+        </text>
+        <text name="fg_ui_rearTraction">
+            <en>Traction rear</en>
+            <de>Antrieb hinten</de>
+            <fr>Motricité arrière</fr>
+        </text>
+        <text name="fg_ui_rearTraction_t">
+            <en>Below 1.00 the rear wheels spin earlier when pulling.</en>
+            <de>Unter 1,00 drehen die Hinterräder beim Ziehen früher durch.</de>
+            <fr>En dessous de 1,00, les roues arrière patinent plus tôt en traction.</fr>
+        </text>
+        <text name="fg_ui_groundAsphalt">
+            <en>Asphalt</en>
+            <de>Asphalt</de>
+            <fr>Asphalte</fr>
+        </text>
+        <text name="fg_ui_groundAsphalt_t">
+            <en>Grip on roads, concrete and yards. Comes on top of what the tyres of the game already make of it.</en>
+            <de>Grip auf Straßen, Beton und Hofflächen. Kommt zu dem dazu, was die Reifen des Spiels schon daraus machen.</de>
+            <fr>Adhérence sur routes, béton et cours. S'ajoute à ce que les pneus du jeu prévoient déjà.</fr>
+        </text>
+        <text name="fg_ui_groundDirt">
+            <en>Track and meadow</en>
+            <de>Feldweg und Wiese</de>
+            <fr>Chemin et pré</fr>
+        </text>
+        <text name="fg_ui_groundDirt_t">
+            <en>Grip on firm ground beside road and field: dirt, gravel, sand, grass.</en>
+            <de>Grip auf festem Boden abseits von Straße und Acker: Erde, Schotter, Sand, Gras.</de>
+            <fr>Adhérence sur sol ferme hors route et champ : terre, gravier, sable, herbe.</fr>
+        </text>
+        <text name="fg_ui_groundField">
+            <en>Field</en>
+            <de>Acker</de>
+            <fr>Champ</fr>
+        </text>
+        <text name="fg_ui_groundField_t">
+            <en>Grip on fields and on deep, soft ground.</en>
+            <de>Grip auf Feldern und auf tiefem, weichem Boden.</de>
+            <fr>Adhérence dans les champs et sur sol profond et meuble.</fr>
+        </text>
+        <text name="fg_ui_wetRoad">
+            <en>Wetness on firm ground</en>
+            <de>Nässe auf festem Boden</de>
+            <fr>Humidité sur sol ferme</fr>
+        </text>
+        <text name="fg_ui_wetRoad_t">
+            <en>Remaining grip when road and track are soaked. While it dries, the effect fades.</en>
+            <de>Grip, der bei ganz nasser Straße und nassem Weg übrig bleibt. Beim Abtrocknen lässt die Wirkung nach.</de>
+            <fr>Adhérence restante quand la route et le chemin sont trempés. L'effet diminue en séchant.</fr>
+        </text>
+        <text name="fg_ui_wetField">
+            <en>Wetness on the field</en>
+            <de>Nässe auf dem Acker</de>
+            <fr>Humidité dans le champ</fr>
+        </text>
+        <text name="fg_ui_wetField_t">
+            <en>Remaining grip on a soaked field. Multiplies with the field value.</en>
+            <de>Grip, der auf ganz nassem Acker übrig bleibt. Wird mit dem Wert für Acker malgenommen.</de>
+            <fr>Adhérence restante dans un champ détrempé. Se multiplie avec la valeur du champ.</fr>
+        </text>
+        <text name="fg_ui_allowPersonal">
+            <en>Players may use their own values</en>
+            <de>Spieler dürfen eigene Werte nutzen</de>
+            <fr>Valeurs personnelles autorisées</fr>
+        </text>
+        <text name="fg_ui_allowPersonal_t">
+            <en>Off makes the server default binding for everyone, own values are kept but do not count.</en>
+            <de>Aus macht die Server-Vorgabe für alle verbindlich. Eigene Werte bleiben gespeichert, zählen aber nicht.</de>
+            <fr>Désactivé, les valeurs du serveur s'imposent à tous. Les valeurs personnelles sont conservées sans effet.</fr>
+        </text>
+        <text name="fg_ui_wheelSync">
+            <en>Transmit exact wheel state</en>
+            <de>Genauen Radzustand übertragen</de>
+            <fr>Transmettre l'état exact des roues</fr>
+        </text>
+        <text name="fg_ui_wheelSync_t">
+            <en>Sends wheel speed, slip, suspension travel and engine braking with every vehicle update, so that wheels, dust and engine sound of other players match the server. Off saves bandwidth.</en>
+            <de>Schickt Raddrehzahl, Schlupf, Federweg und Motorbremse mit jeder Fahrzeug-Aktualisierung mit, damit Räder, Staub und Motorklang bei den Mitspielern zum Server passen. Aus spart Bandbreite.</de>
+            <fr>Envoie vitesse, patinage, débattement et frein moteur à chaque mise à jour, pour que roues, poussière et son moteur correspondent au serveur. Désactivé, cela économise de la bande passante.</fr>
+        </text>
+        <text name="fg_help_classTitle">
+            <en>Towing vehicle, trailer, implement</en>
+            <de>Zugfahrzeug, Anhänger, Anbaugerät</de>
+            <fr>Tracteur, remorque, outil</fr>
+        </text>
+        <text name="fg_help_class">
+            <en>Everything with an engine counts as a towing vehicle. Trailers are what carries a load: tippers, slurry tankers, bale and livestock trailers, mixer wagons. Whatever works the ground or the crop counts as an implement, even when it is pulled. Each group has its own grip, brakes, suspension and centre of gravity, trailers and implements also have drawbar load, coupling and sway damping.</en>
+            <de>Als Zugfahrzeug zählt alles mit Motor. Anhänger ist, was Ladung trägt: Kipper, Güllefässer, Ballen- und Viehwagen, Futtermischwagen. Was den Boden oder die Frucht bearbeitet, zählt als Anbaugerät, auch wenn es gezogen wird. Jede Gruppe hat eigene Werte für Grip, Bremse, Federung und Schwerpunkt, Anhänger und Anbaugeräte dazu Stützlast, Kupplung und Pendeldämpfung.</de>
+            <fr>Tout ce qui a un moteur compte comme tracteur. Une remorque transporte une charge : bennes, tonnes à lisier, plateaux à balles, bétaillères, mélangeuses. Ce qui travaille le sol ou la récolte compte comme outil, même tiré. Chaque groupe a ses propres valeurs d'adhérence, de freins, de suspension et de centre de gravité, les remorques et outils ont en plus la charge sur la flèche, l'attelage et l'amortissement du louvoiement.</fr>
+        </text>
+        <text name="fg_help_groundTitle">
+            <en>Ground and wetness</en>
+            <de>Untergrund und Nässe</de>
+            <fr>Sol et humidité</fr>
+        </text>
+        <text name="fg_help_ground">
+            <en>The tyres of the game already tell road, track and field apart, these values make the difference larger or smaller. Wetness follows the weather and fades while the ground dries. Snow is left to the game.</en>
+            <de>Die Reifen des Spiels unterscheiden Straße, Weg und Acker schon selbst, diese Werte machen den Unterschied größer oder kleiner. Die Nässe folgt dem Wetter und lässt beim Abtrocknen nach. Schnee bleibt dem Spiel überlassen.</de>
+            <fr>Les pneus du jeu distinguent déjà route, chemin et champ, ces valeurs accentuent ou réduisent l'écart. L'humidité suit la météo et diminue quand le sol sèche. La neige reste gérée par le jeu.</fr>
+        </text>
+        <text name="fg_help_aiTitle">
+            <en>Helpers</en>
+            <de>Helfer</de>
+            <fr>Ouvriers</fr>
+        </text>
+        <text name="fg_help_ai">
+            <en>Helpers and other vehicles that drive by themselves always use the stock values, so they keep their lane, their braking distance and the working position of the tools. As soon as a player takes over, the set values apply again.</en>
+            <de>Helfer und andere selbstfahrende Fahrzeuge fahren immer mit Originalwerten, damit Spur, Bremsweg und Arbeitsstellung der Geräte stimmen. Sobald ein Spieler übernimmt, gelten wieder die eingestellten Werte.</de>
+            <fr>Les ouvriers et les véhicules qui roulent seuls utilisent toujours les valeurs d'origine, pour garder leur trajectoire, leur distance de freinage et la position de travail des outils. Dès qu'un joueur reprend le volant, les valeurs réglées s'appliquent.</fr>
         </text>
     </l10n>
 
     <helpLines>
         <category title="$l10n_fg_help_category">
-            <page id="fahrGefuehlHelp" title="$l10n_fg_help_pageTitle" iconSliceId="firstSteps_startingEquipment">
+            <page id="drivingFeelHelp" title="$l10n_fg_help_pageTitle" iconSliceId="firstSteps_startingEquipment">
                 <paragraph>
                     <text text="$l10n_fg_help_intro"/>
                 </paragraph>
@@ -573,6 +972,14 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
                     <text text="$l10n_fg_help_tipps"/>
                 </paragraph>
                 <paragraph>
+                    <title text="$l10n_fg_help_classTitle"/>
+                    <text text="$l10n_fg_help_class"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_fg_help_groundTitle"/>
+                    <text text="$l10n_fg_help_ground"/>
+                </paragraph>
+                <paragraph>
                     <title text="$l10n_fg_help_lastTitle"/>
                     <text text="$l10n_fg_help_last"/>
                 </paragraph>
@@ -583,6 +990,10 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
                 <paragraph>
                     <title text="$l10n_fg_help_kabineTitle"/>
                     <text text="$l10n_fg_help_kabine"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_fg_help_aiTitle"/>
+                    <text text="$l10n_fg_help_ai"/>
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_fg_help_mpTitle"/>
