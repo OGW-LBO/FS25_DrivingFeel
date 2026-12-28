@@ -1,7 +1,7 @@
 --
 -- SettingsConsole
 --
--- Console commands fgStatus, fgSet and fgReload. The setting names of version 1.4 are still accepted.
+-- Console commands fgStatus, fgSet, fgReload and fgPressure. The setting names of version 1.4 are still accepted.
 --
 -- OGW
 --
@@ -12,12 +12,14 @@ function SettingsConsole.register()
     addConsoleCommand("fgStatus", "Writes the Driving Feel values to the log", "onStatus", SettingsConsole)
     addConsoleCommand("fgSet", "Changes a server value: fgSet <name> <value>", "onSet", SettingsConsole)
     addConsoleCommand("fgReload", "Reads the server values from the file again", "onReload", SettingsConsole)
+    addConsoleCommand("fgPressure", "Does the same as the key for the tyre pressure", "onPressure", SettingsConsole)
 end
 
 function SettingsConsole.unregister()
     removeConsoleCommand("fgStatus")
     removeConsoleCommand("fgSet")
     removeConsoleCommand("fgReload")
+    removeConsoleCommand("fgPressure")
 end
 
 local function logValues(title, values, isPersonal)
@@ -35,6 +37,14 @@ local function logValues(title, values, isPersonal)
             Logging.info("%s  %s: %s", DrivingFeel.LOG_PREFIX, group.id, table.concat(parts, " "))
         end
     end
+end
+
+function SettingsConsole:onPressure()
+    local vehicle = g_localPlayer ~= nil and g_localPlayer:getCurrentVehicle() or nil
+    if vehicle ~= nil and PressureKey.switch(vehicle) then
+        return "The tyre pressure has been switched"
+    end
+    return "Needs a vehicle with a pressure system and the tyre pressure set to manual"
 end
 
 function SettingsConsole:onStatus()

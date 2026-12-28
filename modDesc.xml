@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="117" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
     <author>OGW</author>
-    <version>2.0.0.3</version>
+    <version>2.2.0.0</version>
 
     <title>
         <en>Driving Feel</en>
@@ -26,19 +26,35 @@ On top of that:
 - slower pedals and hydraulics that run up and coast down
 - a calmer cab
 
-Setting it up is simple: one choice is enough, Original, Gentle, Noticeable or True to life. If you like, set five topics such as slipping, bouncing or rain to Light, Medium or Strong one by one. All single values are there if you want them. Original means every vehicle drives exactly as it would without the mod.
+At the top of the menu you set up exactly the vehicle you sit in, with everything attached to it. Only what the vehicle really has is shown: tyres, sprung axles, cab and hydraulics. Every player has their own values, and nothing is changed until you choose something.
+
+The general settings are simple too: one choice is enough, Original, Gentle, Noticeable or True to life. If you like, set five topics such as slipping, bouncing or rain to Light, Medium or Strong one by one. All single values are there if you want them. Original means every vehicle drives exactly as it would without the mod.
 
 You will find all of it under ESC - General Settings - Driving Feel. A value takes effect right away.
 
 Helpers always drive with the stock values, so lane, braking distance and working position stay exact.
 
-In multiplayer an admin sets the server default. Every player can drive with values of their own, unless the admin turns that off. The server sends wheel speed, slip, suspension travel and engine braking along with the vehicle, so wheels, dust and engine sound match what it calculates. The mod must be in the same version on the server and with every player.
+In multiplayer an admin sets the server default. Every player can drive with values of their own, unless the admin turns that off. The server sends wheel speed, slip and suspension travel along with the vehicle, so wheels and dust match what it calculates. The mod must be in the same version on the server and with every player.
 
 Console: fgStatus, fgSet, fgReload
 
 Script mod, so PC and Mac only.
 
 A note on other mods: RealVehicleDynamics and Realistic Physics by RMark work on the same values. Please load only one of them.
+
+Changelog 2.2.0.0:
+- new: settings for the vehicle you sit in and everything attached to it, separately for each player
+- only what the vehicle really has is shown
+- weight of tools and load makes the vehicle lean and swing visibly
+- tyre pressure for vehicles that have a pressure system fitted or bought in the shop: Road, Field, Automatic or Manual with a key of your choice (CTRL+P)
+- the tyre pressure is shown at the speedometer, with the Coworker HUD in its bar
+- you hear the air while tyres are inflated or deflated, in multiplayer everybody nearby does
+- in multiplayer the blow-off valve and the air compressor sound like in singleplayer, without any data sent for it
+- in multiplayer you also hear rolling tyres, air brake, compressor, fan, power take-off and rattling implements of vehicles nearby
+- a new installation starts with the original values
+
+Changelog 2.0.0.4:
+- multiplayer: engine sound of other players is stock again, no more high revs at a standstill
 
 Changelog 2.0.0.3:
 - simple menu: one choice is enough, all single values are optional
@@ -69,19 +85,35 @@ Dazu kommen:
 - trägere Pedale und eine Hydraulik, die anläuft und ausläuft
 - eine ruhigere Kabine
 
-Einstellen ist einfach: eine Auswahl genügt, Original, Sanft, Deutlich oder Realistisch. Wer mag, stellt fünf Themen wie Rutschen, Federn oder Regen einzeln auf Leicht, Mittel oder Stark. Alle Einzelwerte gibt es auf Wunsch dazu. Original heißt, jedes Fahrzeug fährt genau wie ohne die Mod.
+Ganz oben im Menü stellst du genau das Fahrzeug ein, in dem du sitzt, samt allem, was daran hängt. Angezeigt wird nur, was das Fahrzeug wirklich hat: Reifen, gefederte Achsen, Kabine und Hydraulik. Jeder Spieler hat seine eigenen Werte, und verändert wird erst etwas, wenn du etwas auswählst.
+
+Auch die allgemeinen Einstellungen sind einfach: eine Auswahl genügt, Original, Sanft, Deutlich oder Realistisch. Wer mag, stellt fünf Themen wie Rutschen, Federn oder Regen einzeln auf Leicht, Mittel oder Stark. Alle Einzelwerte gibt es auf Wunsch dazu. Original heißt, jedes Fahrzeug fährt genau wie ohne die Mod.
 
 Zu finden ist alles unter ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ein Wert wirkt sofort.
 
 Helfer fahren immer mit Originalwerten, damit Spur, Bremsweg und Arbeitsstellung genau bleiben.
 
-Im Mehrspieler stellt ein Admin die Server-Vorgabe ein. Jeder Spieler kann mit eigenen Werten fahren, solange der Admin das nicht abstellt. Der Server schickt Raddrehzahl, Schlupf, Federweg und Motorbremse mit dem Fahrzeug mit, damit Räder, Staub und Motorklang zu dem passen, was er rechnet. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.
+Im Mehrspieler stellt ein Admin die Server-Vorgabe ein. Jeder Spieler kann mit eigenen Werten fahren, solange der Admin das nicht abstellt. Der Server schickt Raddrehzahl, Schlupf und Federweg mit dem Fahrzeug mit, damit Räder und Staub zu dem passen, was er rechnet. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.
 
 Konsole: fgStatus, fgSet, fgReload
 
 Skript-Mod, läuft daher nur auf PC und Mac.
 
 Hinweis zu anderen Mods: RealVehicleDynamics und Realistic Physics von RMark greifen an denselben Werten an. Bitte immer nur eine davon laden.
+
+Changelog 2.2.0.0:
+- neu: Einstellungen für das Fahrzeug, in dem du sitzt, und alles, was daran hängt, für jeden Spieler getrennt
+- angezeigt wird nur, was das Fahrzeug wirklich hat
+- durch das Gewicht von Geräten und Ladung neigt sich das Fahrzeug sichtbar und wippt nach
+- Reifendruck für Fahrzeuge, die eine Reifendruckanlage verbaut haben oder mit ihr gekauft wurden: Straße, Feld, Automatisch oder Manuell mit einer Taste deiner Wahl (STRG+P)
+- der Reifendruck steht am Tacho, mit dem Coworker HUD in dessen Leiste
+- beim Aufpumpen und Ablassen hört man die Luft, im Mehrspieler alle in der Nähe
+- im Mehrspieler klingen Abblasventil und Druckluftkompressor wie im Einzelspieler, ohne dass dafür etwas übertragen wird
+- im Mehrspieler hört man auch rollende Reifen, Druckluftbremse, Kompressor, Lüfter, Zapfwelle und klappernde Geräte der Fahrzeuge in der Nähe
+- eine neue Installation startet mit den Originalwerten
+
+Changelog 2.0.0.4:
+- Mehrspieler: Motorklang bei Mitspielern wieder wie im Grundspiel, keine hohe Drehzahl mehr im Stand
 
 Changelog 2.0.0.3:
 - einfaches Menü: eine Auswahl genügt, alle Einzelwerte sind freiwillig
@@ -112,19 +144,35 @@ S'y ajoutent :
 - des pédales plus lentes et une hydraulique progressive
 - une cabine plus calme
 
-Le réglage est simple : un seul choix suffit, Origine, Léger, Marqué ou Réaliste. Si vous le souhaitez, cinq thèmes comme la glissade, la suspension ou la pluie se règlent un par un sur Faible, Moyen ou Fort. Toutes les valeurs restent accessibles. Origine signifie que chaque véhicule roule exactement comme sans le mod.
+En haut du menu, vous réglez exactement le véhicule dans lequel vous êtes, avec tout ce qui y est attelé. Seul ce que le véhicule possède vraiment est affiché : pneus, essieux à ressorts, cabine et hydraulique. Chaque joueur a ses propres valeurs, et rien ne change tant que vous ne choisissez rien.
+
+Les réglages généraux sont simples aussi : un seul choix suffit, Origine, Léger, Marqué ou Réaliste. Si vous le souhaitez, cinq thèmes comme la glissade, la suspension ou la pluie se règlent un par un sur Faible, Moyen ou Fort. Toutes les valeurs restent accessibles. Origine signifie que chaque véhicule roule exactement comme sans le mod.
 
 Tout se trouve sous ÉCHAP - Réglages généraux - Sensation De Conduite. Une valeur agit aussitôt.
 
 Les ouvriers roulent toujours avec les valeurs d'origine, pour garder trajectoire, distance de freinage et position de travail.
 
-En multijoueur, un administrateur règle les valeurs du serveur. Chaque joueur peut rouler avec ses propres valeurs, sauf si l'administrateur le désactive. Le serveur envoie vitesse des roues, patinage, débattement et frein moteur avec le véhicule, pour que roues, poussière et son moteur correspondent à son calcul. Le mod doit être dans la même version sur le serveur et chez chaque joueur.
+En multijoueur, un administrateur règle les valeurs du serveur. Chaque joueur peut rouler avec ses propres valeurs, sauf si l'administrateur le désactive. Le serveur envoie vitesse des roues, patinage et débattement avec le véhicule, pour que roues et poussière correspondent à son calcul. Le mod doit être dans la même version sur le serveur et chez chaque joueur.
 
 Console : fgStatus, fgSet, fgReload
 
 Mod de script, donc PC et Mac uniquement.
 
 À propos d'autres mods : RealVehicleDynamics et Realistic Physics de RMark agissent sur les mêmes valeurs. N'en chargez qu'un seul.
+
+Changelog 2.2.0.0 :
+- nouveau : réglages pour le véhicule dans lequel vous êtes et tout ce qui y est attelé, séparés pour chaque joueur
+- seul ce que le véhicule possède vraiment est affiché
+- sous le poids des outils et de la charge, le véhicule penche et oscille visiblement
+- pression des pneus pour les véhicules équipés d'un système de gonflage, de série ou en option : Route, Champ, Automatique ou Manuel avec une touche au choix (CTRL+P)
+- la pression des pneus est affichée au compteur, avec le Coworker HUD dans sa barre
+- on entend l'air pendant le gonflage et le dégonflage, en multijoueur aussi pour tous ceux à proximité
+- en multijoueur, soupape de décharge et compresseur d'air sonnent comme en solo, sans aucune donnée transmise
+- en multijoueur, on entend aussi les pneus, le frein à air, le compresseur, le ventilateur, la prise de force et les outils des véhicules proches
+- une nouvelle installation démarre avec les valeurs d'origine
+
+Changelog 2.0.0.4 :
+- multijoueur : le son moteur des autres joueurs est de nouveau celui d'origine, plus de régime élevé à l'arrêt
 
 Changelog 2.0.0.3 :
 - menu simple : un seul choix suffit, toutes les valeurs sont facultatives
@@ -150,11 +198,26 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
         <sourceFile filename="scripts/settings/SettingTopics.lua"/>
         <sourceFile filename="scripts/settings/DrivingFeelSettings.lua"/>
         <sourceFile filename="scripts/settings/SettingsStorage.lua"/>
+        <sourceFile filename="scripts/settings/VehicleProfiles.lua"/>
+        <sourceFile filename="scripts/settings/VehicleProfileStorage.lua"/>
         <sourceFile filename="scripts/settings/SettingsConsole.lua"/>
         <sourceFile filename="scripts/events/ServerSettingsEvent.lua"/>
         <sourceFile filename="scripts/events/PersonalSettingsEvent.lua"/>
         <sourceFile filename="scripts/events/VehicleStatusEvent.lua"/>
+        <sourceFile filename="scripts/events/VehicleProfileEvent.lua"/>
+        <sourceFile filename="scripts/events/VehicleInfoEvent.lua"/>
+        <sourceFile filename="scripts/events/TyrePressureEvent.lua"/>
+        <sourceFile filename="scripts/events/PressureSwitchEvent.lua"/>
         <sourceFile filename="scripts/vehicle/AutopilotMonitor.lua"/>
+        <sourceFile filename="scripts/vehicle/VehicleAnalysis.lua"/>
+        <sourceFile filename="scripts/vehicle/ProfileTuning.lua"/>
+        <sourceFile filename="scripts/vehicle/BumpStop.lua"/>
+        <sourceFile filename="scripts/vehicle/TyrePressure.lua"/>
+        <sourceFile filename="scripts/vehicle/TyreVisuals.lua"/>
+        <sourceFile filename="scripts/vehicle/PressureKey.lua"/>
+        <sourceFile filename="scripts/vehicle/PressureSound.lua"/>
+        <sourceFile filename="scripts/vehicle/MultiplayerSound.lua"/>
+        <sourceFile filename="scripts/vehicle/NearbySound.lua"/>
         <sourceFile filename="scripts/vehicle/WheelTuning.lua"/>
         <sourceFile filename="scripts/vehicle/GroundTuning.lua"/>
         <sourceFile filename="scripts/vehicle/DriveTuning.lua"/>
@@ -165,14 +228,26 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
         <sourceFile filename="scripts/vehicle/CabSuspension.lua"/>
         <sourceFile filename="scripts/vehicle/WheelSync.lua"/>
         <sourceFile filename="scripts/gui/SimpleRows.lua"/>
+        <sourceFile filename="scripts/gui/VehicleRows.lua"/>
         <sourceFile filename="scripts/gui/SettingsPage.lua"/>
         <sourceFile filename="scripts/gui/SettingsTab.lua"/>
+        <sourceFile filename="scripts/gui/PressureDisplay.lua"/>
         <sourceFile filename="scripts/DrivingFeel.lua"/>
     </extraSourceFiles>
 
     <specializations>
         <specialization name="drivingFeel" className="DrivingFeelVehicle" filename="scripts/vehicle/DrivingFeelVehicle.lua"/>
     </specializations>
+
+    <actions>
+        <action name="DRIVINGFEEL_PRESSURE" category="VEHICLE"/>
+    </actions>
+
+    <inputBinding>
+        <actionBinding action="DRIVINGFEEL_PRESSURE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_p"/>
+        </actionBinding>
+    </inputBinding>
 
     <l10n>
         <text name="fg_tabTitle">
@@ -549,9 +624,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>En multijoueur</fr>
         </text>
         <text name="fg_help_mp">
-            <en>Wheel physics runs on the server alone. The server default is set by an admin. Every player can switch to Only me at the top and choose for themselves, unless the admin has turned that off. The exact wheel state, with speed, slip, suspension travel and engine braking, travels along with the normal vehicle updates, so wheels, dust and engine sound match what the server calculates. What remains is the delay of the connection. The mod has to be in the same version on the server and with every player.</en>
-            <de>Die Radphysik rechnet allein der Server. Die Server-Vorgabe stellt ein Admin ein. Jeder Spieler kann oben auf Nur für mich umschalten und selbst wählen, solange der Admin das nicht abgestellt hat. Der genaue Radzustand mit Drehzahl, Schlupf, Federweg und Motorbremse reist mit den normalen Fahrzeugdaten mit, dadurch passen Räder, Staub und Motorklang zu dem, was der Server rechnet. Was bleibt, ist die Laufzeit der Verbindung. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.</de>
-            <fr>La physique des roues tourne uniquement sur le serveur. Un administrateur règle les valeurs du serveur. Chaque joueur peut passer à Moi seul en haut et choisir lui-même, sauf si l'administrateur l'a désactivé. L'état exact des roues, avec vitesse, patinage, débattement et frein moteur, voyage avec les mises à jour normales, ainsi roues, poussière et son moteur correspondent au calcul du serveur. Reste le délai de la connexion. Le mod doit être dans la même version sur le serveur et chez chaque joueur.</fr>
+            <en>Wheel physics runs on the server alone. The server default is set by an admin. Every player can switch to Only me at the top and choose for themselves, unless the admin has turned that off. The exact wheel state, with speed, slip and suspension travel, travels along with the normal vehicle updates, so wheels and dust match what the server calculates. What remains is the delay of the connection. The mod has to be in the same version on the server and with every player.</en>
+            <de>Die Radphysik rechnet allein der Server. Die Server-Vorgabe stellt ein Admin ein. Jeder Spieler kann oben auf Nur für mich umschalten und selbst wählen, solange der Admin das nicht abgestellt hat. Der genaue Radzustand mit Drehzahl, Schlupf und Federweg reist mit den normalen Fahrzeugdaten mit, dadurch passen Räder und Staub zu dem, was der Server rechnet. Was bleibt, ist die Laufzeit der Verbindung. Die Mod muss in derselben Fassung auf dem Server und bei jedem Mitspieler liegen.</de>
+            <fr>La physique des roues tourne uniquement sur le serveur. Un administrateur règle les valeurs du serveur. Chaque joueur peut passer à Moi seul en haut et choisir lui-même, sauf si l'administrateur l'a désactivé. L'état exact des roues, avec vitesse, patinage et débattement, voyage avec les mises à jour normales, ainsi roues et poussière correspondent au calcul du serveur. Reste le délai de la connexion. Le mod doit être dans la même version sur le serveur et chez chaque joueur.</fr>
         </text>
 
         <text name="fg_help_tippsTitle">
@@ -560,9 +635,9 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Un bon point de départ</fr>
         </text>
         <text name="fg_help_tipps">
-            <en>Gentle is set from the start, so you can simply drive off. If you want more, go to Noticeable or True to life. If only one thing bothers you, for example wheels that spin too often, turn down just that topic. Choose a stretch you know well to compare.</en>
-            <de>Sanft ist von Anfang an eingestellt, du kannst also einfach losfahren. Wer mehr will, geht auf Deutlich oder Realistisch. Stört dich nur eine Sache, zum Beispiel zu oft durchdrehende Räder, stell nur dieses Thema zurück. Zum Vergleichen am besten eine Strecke fahren, die du kennst.</de>
-            <fr>Léger est réglé dès le départ, il suffit de rouler. Pour aller plus loin, prenez Marqué ou Réaliste. Si une seule chose vous gêne, par exemple des roues qui patinent trop, baissez uniquement ce thème. Pour comparer, prenez un trajet que vous connaissez.</fr>
+            <en>Everything is original from the start. Gentle is a good first step, Noticeable and True to life go further. If only one thing bothers you, for example wheels that spin too often, turn down just that topic. Choose a stretch you know well to compare.</en>
+            <de>Von Anfang an ist alles original. Sanft ist ein guter erster Schritt, Deutlich und Realistisch gehen weiter. Stört dich nur eine Sache, zum Beispiel zu oft durchdrehende Räder, stell nur dieses Thema zurück. Zum Vergleichen am besten eine Strecke fahren, die du kennst.</de>
+            <fr>Tout est d'origine au départ. Léger est un bon premier pas, Marqué et Réaliste vont plus loin. Si une seule chose vous gêne, par exemple des roues qui patinent trop, baissez uniquement ce thème. Pour comparer, prenez un trajet que vous connaissez.</fr>
         </text>
 
         <text name="fg_sec_selection">
@@ -921,9 +996,29 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <fr>Transmettre l'état exact des roues</fr>
         </text>
         <text name="fg_ui_wheelSync_t">
-            <en>Sends wheel speed, slip, suspension travel and engine braking with every vehicle update, so that wheels, dust and engine sound of other players match the server. Off saves bandwidth.</en>
-            <de>Schickt Raddrehzahl, Schlupf, Federweg und Motorbremse mit jeder Fahrzeug-Aktualisierung mit, damit Räder, Staub und Motorklang bei den Mitspielern zum Server passen. Aus spart Bandbreite.</de>
-            <fr>Envoie vitesse, patinage, débattement et frein moteur à chaque mise à jour, pour que roues, poussière et son moteur correspondent au serveur. Désactivé, cela économise de la bande passante.</fr>
+            <en>Sends wheel speed, slip and suspension travel with every vehicle update, so that wheels and dust of other players match the server. Off saves bandwidth.</en>
+            <de>Schickt Raddrehzahl, Schlupf und Federweg mit jeder Fahrzeug-Aktualisierung mit, damit Räder und Staub bei den Mitspielern zum Server passen. Aus spart Bandbreite.</de>
+            <fr>Envoie vitesse, patinage et débattement à chaque mise à jour, pour que roues et poussière correspondent au serveur. Désactivé, cela économise de la bande passante.</fr>
+        </text>
+        <text name="fg_ui_engineSound">
+            <en>Engine sounds as in singleplayer</en>
+            <de>Motorklänge wie im Einzelspieler</de>
+            <fr>Sons du moteur comme en solo</fr>
+        </text>
+        <text name="fg_ui_engineSound_t">
+            <en>Adds the sounds the game leaves out in multiplayer: blow-off valve at the right moment and air compressor. Every computer works them out itself, nothing is transmitted.</en>
+            <de>Ergänzt die Klänge, die das Spiel im Mehrspieler auslässt: Abblasventil im richtigen Moment und Druckluftkompressor. Jeder Rechner ermittelt sie selbst, übertragen wird nichts.</de>
+            <fr>Ajoute les sons absents en multijoueur : soupape de décharge au bon moment et compresseur d'air. Chaque ordinateur les calcule lui-même, rien n'est transmis.</fr>
+        </text>
+        <text name="fg_ui_nearbySound">
+            <en>Hear vehicles of other players in full</en>
+            <de>Fahrzeuge der Mitspieler vollständig hören</de>
+            <fr>Entendre pleinement les véhicules des autres</fr>
+        </text>
+        <text name="fg_ui_nearbySound_t">
+            <en>Rolling tyres, air brake, compressor, fan, power take-off and rattling implements are otherwise only heard by the driver. Applies up to 60 m and to the nearest vehicles, nothing is transmitted.</en>
+            <de>Rollende Reifen, Druckluftbremse, Kompressor, Lüfter, Zapfwelle und klappernde Geräte hört sonst nur der Fahrer. Gilt bis 60 m und für die nächsten Fahrzeuge, übertragen wird nichts.</de>
+            <fr>Pneus, frein à air, compresseur, ventilateur, prise de force et outils qui vibrent ne sont sinon audibles que pour le conducteur. Jusqu'à 60 m et pour les véhicules les plus proches, rien n'est transmis.</fr>
         </text>
         <text name="fg_help_classTitle">
             <en>Towing vehicle, trailer, implement</en>
@@ -955,6 +1050,256 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <de>Helfer und andere selbstfahrende Fahrzeuge fahren immer mit Originalwerten, damit Spur, Bremsweg und Arbeitsstellung der Geräte stimmen. Sobald ein Spieler übernimmt, gelten wieder die eingestellten Werte.</de>
             <fr>Les ouvriers et les véhicules qui roulent seuls utilisent toujours les valeurs d'origine, pour garder leur trajectoire, leur distance de freinage et la position de travail des outils. Dès qu'un joueur reprend le volant, les valeurs réglées s'appliquent.</fr>
         </text>
+        <text name="fg_sec_thisVehicle">
+            <en>Vehicle and implements</en>
+            <de>Fahrzeug und Anbaugeräte</de>
+            <fr>Véhicule et outils</fr>
+        </text>
+        <text name="fg_ui_vehicleThis">
+            <en>Settings for</en>
+            <de>Einstellen für</de>
+            <fr>Réglages pour</fr>
+        </text>
+        <text name="fg_opt_attached">
+            <en>%s (attached)</en>
+            <de>%s (angehängt)</de>
+            <fr>%s (attelé)</fr>
+        </text>
+        <text name="fg_ui_vehicle_switch">
+            <en>Use the arrows to switch between your vehicle and everything attached to it.</en>
+            <de>Mit den Pfeilen wechselst du zwischen deinem Fahrzeug und allem, was daran hängt.</de>
+            <fr>Les flèches permettent de passer de votre véhicule à tout ce qui y est attelé.</fr>
+        </text>
+        <text name="fg_ui_vehicle_attach">
+            <en>Attach an implement to set it up here.</en>
+            <de>Häng ein Gerät an, um es hier einzustellen.</de>
+            <fr>Attelez un outil pour le régler ici.</fr>
+        </text>
+        <text name="fg_ui_vehicleThis_t">
+            <en>Your own values for this model. They apply whenever you drive it.</en>
+            <de>Deine eigenen Werte für dieses Modell. Sie gelten immer, wenn du es fährst.</de>
+            <fr>Vos propres valeurs pour ce modèle. Elles valent chaque fois que vous le conduisez.</fr>
+        </text>
+        <text name="fg_opt_noVehicle">
+            <en>Not in a vehicle</en>
+            <de>In keinem Fahrzeug</de>
+            <fr>Dans aucun véhicule</fr>
+        </text>
+        <text name="fg_ui_vehicle_none">
+            <en>Get into a vehicle and open this page again to set it up.</en>
+            <de>Steig in ein Fahrzeug und öffne diese Seite wieder, um es einzustellen.</de>
+            <fr>Montez dans un véhicule et rouvrez cette page pour le régler.</fr>
+        </text>
+        <text name="fg_ui_off_server">
+            <en>Driving Feel is switched off on the server. To switch it on, an admin selects Everyone (server) and then a level.</en>
+            <de>Fahr-Gefühl ist auf dem Server ausgeschaltet. Zum Einschalten wählt ein Admin Alle (Server) und dann eine Stufe.</de>
+            <fr>Sensation de conduite est désactivé sur le serveur. Pour l'activer, un administrateur choisit Tous (serveur), puis un niveau.</fr>
+        </text>
+        <text name="fg_ui_off_single">
+            <en>Driving Feel is switched off. To switch it on, choose a level.</en>
+            <de>Fahr-Gefühl ist ausgeschaltet. Zum Einschalten wählst du eine Stufe.</de>
+            <fr>Sensation de conduite est désactivé. Pour l'activer, choisissez un niveau.</fr>
+        </text>
+        <text name="fg_ui_vehicle_locked">
+            <en>The server does not allow own values at the moment.</en>
+            <de>Der Server lässt eigene Werte gerade nicht zu.</de>
+            <fr>Le serveur n'autorise pas de valeurs personnelles pour le moment.</fr>
+        </text>
+        <text name="fg_ui_vehicle_wait">
+            <en>Reading the vehicle.</en>
+            <de>Das Fahrzeug wird gelesen.</de>
+            <fr>Lecture du véhicule.</fr>
+        </text>
+        <text name="fg_ui_vehicle_nothing">
+            <en>There is nothing to set here. Its weight still acts on the towing vehicle.</en>
+            <de>Hier gibt es nichts einzustellen. Das Gewicht wirkt trotzdem auf das Zugfahrzeug.</de>
+            <fr>Il n'y a rien à régler ici. Son poids agit quand même sur le tracteur.</fr>
+        </text>
+        <text name="fg_ui_vehicle_measure">
+            <en>Front %s t, %s mm compressed. Rear %s t, %s mm compressed.</en>
+            <de>Vorn %s t, %s mm eingefedert. Hinten %s t, %s mm eingefedert.</de>
+            <fr>Avant %s t, enfoncé de %s mm. Arrière %s t, enfoncé de %s mm.</fr>
+        </text>
+        <text name="fg_ui_vehicle_measureSingle">
+            <en>%s t on the wheels, %s mm compressed.</en>
+            <de>%s t auf den Rädern, %s mm eingefedert.</de>
+            <fr>%s t sur les roues, enfoncées de %s mm.</fr>
+        </text>
+        <text name="fg_ui_vehicle_leanFront">
+            <en>Leans %s degrees to the front.</en>
+            <de>Neigung %s Grad nach vorn.</de>
+            <fr>Incliné de %s degrés vers l'avant.</fr>
+        </text>
+        <text name="fg_ui_vehicle_leanRear">
+            <en>Leans %s degrees to the rear.</en>
+            <de>Neigung %s Grad nach hinten.</de>
+            <fr>Incliné de %s degrés vers l'arrière.</fr>
+        </text>
+        <text name="fg_ui_suspensionThis">
+            <en>Suspension</en>
+            <de>Federung</de>
+            <fr>Suspension</fr>
+        </text>
+        <text name="fg_ui_suspensionThis_t">
+            <en>Sets tyres and axles together. The softer, the more the vehicle leans under load and swings on. On Very soft the wheels move further into the wings, and with a raised load it tips over easily on a slope. Original only puts tyres and axles back, the other rows stay as they are. Tyres and axles one by one appear with all single values.</en>
+            <de>Stellt Reifen und Achsen zusammen ein. Je weicher, desto stärker neigt sich das Fahrzeug unter Last und wippt nach. Bei Sehr weich rücken die Räder weiter in die Kotflügel, und mit angehobener Last kippt es am Hang leicht um. Original setzt nur Reifen und Achsen zurück, die übrigen Zeilen bleiben, wie sie sind. Reifen und Achsen einzeln erscheinen mit allen Einzelwerten.</de>
+            <fr>Règle pneus et essieux ensemble. Plus c'est souple, plus le véhicule penche sous la charge et oscille. En Très souple, les roues remontent davantage dans les ailes et, charge levée, il se renverse facilement en pente. Origine ne remet à zéro que les pneus et les essieux, les autres lignes restent inchangées. Pneus et essieux séparés apparaissent avec toutes les valeurs.</fr>
+        </text>
+        <text name="fg_ui_tyreFront">
+            <en>Tyres front</en>
+            <de>Reifen vorn</de>
+            <fr>Pneus avant</fr>
+        </text>
+        <text name="fg_ui_tyreFront_t">
+            <en>How far the front tyres flex. More weight presses them down further.</en>
+            <de>Wie weit die vorderen Reifen nachgeben. Mehr Gewicht drückt sie weiter zusammen.</de>
+            <fr>Souplesse des pneus avant. Plus de poids les écrase davantage.</fr>
+        </text>
+        <text name="fg_ui_tyreRear">
+            <en>Tyres rear</en>
+            <de>Reifen hinten</de>
+            <fr>Pneus arrière</fr>
+        </text>
+        <text name="fg_ui_tyreRear_t">
+            <en>How far the tyres flex. More weight presses them down further.</en>
+            <de>Wie weit die Reifen nachgeben. Mehr Gewicht drückt sie weiter zusammen.</de>
+            <fr>Souplesse des pneus. Plus de poids les écrase davantage.</fr>
+        </text>
+        <text name="fg_ui_tyreSingle">
+            <en>Tyres</en>
+            <de>Reifen</de>
+            <fr>Pneus</fr>
+        </text>
+        <text name="fg_ui_axleFront">
+            <en>Axle suspension front</en>
+            <de>Achsfederung vorn</de>
+            <fr>Suspension d'essieu avant</fr>
+        </text>
+        <text name="fg_ui_axleFront_t">
+            <en>Suspension of the front axle. Only there if the axle has springs of its own.</en>
+            <de>Federung der Vorderachse. Nur vorhanden, wenn die Achse eigene Federn hat.</de>
+            <fr>Suspension de l'essieu avant. Présente seulement si l'essieu a ses propres ressorts.</fr>
+        </text>
+        <text name="fg_ui_axleRear">
+            <en>Axle suspension rear</en>
+            <de>Achsfederung hinten</de>
+            <fr>Suspension d'essieu arrière</fr>
+        </text>
+        <text name="fg_ui_axleRear_t">
+            <en>Suspension of the axle. Only there if the axle has springs of its own.</en>
+            <de>Federung der Achse. Nur vorhanden, wenn die Achse eigene Federn hat.</de>
+            <fr>Suspension de l'essieu. Présente seulement si l'essieu a ses propres ressorts.</fr>
+        </text>
+        <text name="fg_ui_axleSingle">
+            <en>Axle suspension</en>
+            <de>Achsfederung</de>
+            <fr>Suspension d'essieu</fr>
+        </text>
+        <text name="fg_ui_couplingThis">
+            <en>Coupling</en>
+            <de>Kupplung</de>
+            <fr>Attelage</fr>
+        </text>
+        <text name="fg_ui_couplingThis_t">
+            <en>How much the attached tool gives in its mount. Only there if the mount has springs.</en>
+            <de>Wie stark das angehängte Gerät in seiner Aufnahme nachgibt. Nur vorhanden, wenn die Aufnahme Federn hat.</de>
+            <fr>Souplesse de l'outil dans son attelage. Présent seulement si l'attelage a des ressorts.</fr>
+        </text>
+        <text name="fg_ui_cabThis">
+            <en>Calmer cab and seat</en>
+            <de>Kabine und Sitz beruhigen</de>
+            <fr>Cabine et siège plus calmes</fr>
+        </text>
+        <text name="fg_ui_cabThis_t">
+            <en>Holds the cab and the seat firmer. Only for your own picture.</en>
+            <de>Hält Kabine und Sitz fester. Wirkt nur auf dein eigenes Bild.</de>
+            <fr>Tient la cabine et le siège plus fermement. N'agit que sur votre image.</fr>
+        </text>
+        <text name="fg_ui_hydraulicsThis">
+            <en>Smoother hydraulics</en>
+            <de>Hydraulik weicher anlaufen</de>
+            <fr>Hydraulique plus douce</fr>
+        </text>
+        <text name="fg_ui_hydraulicsThis_t">
+            <en>Arms and cylinders run up and coast down. Missing if the vehicle already brings its own values.</en>
+            <de>Arme und Zylinder laufen an und aus. Fehlt, wenn das Fahrzeug dafür schon eigene Werte mitbringt.</de>
+            <fr>Bras et vérins démarrent et s'arrêtent en douceur. Absent si le véhicule a déjà ses propres valeurs.</fr>
+        </text>
+        <text name="fg_opt_firm">
+            <en>Firm</en>
+            <de>Straff</de>
+            <fr>Ferme</fr>
+        </text>
+        <text name="fg_opt_soft">
+            <en>Soft</en>
+            <de>Weich</de>
+            <fr>Souple</fr>
+        </text>
+        <text name="fg_opt_verySoft">
+            <en>Very soft</en>
+            <de>Sehr weich</de>
+            <fr>Très souple</fr>
+        </text>
+        <text name="fg_ui_pressureThis">
+            <en>Tyre pressure</en>
+            <de>Reifendruck</de>
+            <fr>Pression des pneus</fr>
+        </text>
+        <text name="fg_ui_pressureThis_t">
+            <en>Field: more pull on the field, sinks in less, softer on the road. Road: stiffer and more direct, less pull on the field. Automatic follows the ground. Manual: switch with a key while driving (CTRL+P, can be changed in the controls). The pressure changes gradually, inflating needs the engine running.</en>
+            <de>Feld: mehr Zugkraft auf dem Acker, sinkt weniger ein, auf der Straße schwammiger. Straße: straffer und direkter, auf dem Acker weniger Zugkraft. Automatisch richtet sich nach dem Untergrund. Manuell: Umschalten per Taste beim Fahren (STRG+P, änderbar in der Steuerung). Der Druck ändert sich allmählich, Aufpumpen geht nur bei laufendem Motor.</de>
+            <fr>Champ : plus de traction au champ, enfonce moins, plus flou sur route. Route : plus ferme et direct, moins de traction au champ. Automatique suit le sol. Manuel : changement par une touche en conduisant (CTRL+P, modifiable dans les commandes). La pression change peu à peu, le gonflage seulement moteur en marche.</fr>
+        </text>
+        <text name="input_DRIVINGFEEL_PRESSURE">
+            <en>Tyre pressure: field/road</en>
+            <de>Reifendruck: Feld/Straße</de>
+            <fr>Pression des pneus : champ/route</fr>
+        </text>
+        <text name="fg_hud_pressureTarget">
+            <en>Tyre pressure: %s (%s bar)</en>
+            <de>Reifendruck: %s (%s bar)</de>
+            <fr>Pression des pneus : %s (%s bar)</fr>
+        </text>
+        <text name="fg_hud_pressure">
+            <en>Tyres %s bar</en>
+            <de>Reifen %s bar</de>
+            <fr>Pneus %s bar</fr>
+        </text>
+        <text name="fg_ui_pressure_now">
+            <en>Now %s bar.</en>
+            <de>Jetzt %s bar.</de>
+            <fr>Actuellement %s bar.</fr>
+        </text>
+        <text name="fg_opt_road">
+            <en>Road</en>
+            <de>Straße</de>
+            <fr>Route</fr>
+        </text>
+        <text name="fg_opt_field">
+            <en>Field</en>
+            <de>Feld</de>
+            <fr>Champ</fr>
+        </text>
+        <text name="fg_opt_manual">
+            <en>Manual</en>
+            <de>Manuell</de>
+            <fr>Manuel</fr>
+        </text>
+        <text name="fg_opt_automatic">
+            <en>Automatic</en>
+            <de>Automatisch</de>
+            <fr>Automatique</fr>
+        </text>
+        <text name="fg_help_vehicleTitle">
+            <en>Vehicle and implements</en>
+            <de>Fahrzeug und Anbaugeräte</de>
+            <fr>Véhicule et outils</fr>
+        </text>
+        <text name="fg_help_vehicle">
+            <en>Get into a vehicle and open ESC - General Settings - Driving Feel. At the top are the settings for exactly this vehicle and for everything attached to it. The arrows at Settings for switch to an attached implement or trailer. You only see what it really has: tyres that can flex, axles with springs of their own, cab and hydraulics. Nothing is changed until you choose something. Your values belong to you and count for every vehicle of this model you drive. If someone else drives it, their values count. The weight of tools and load presses the tyres down where it sits. If the vehicle has a tyre pressure system, Tyre pressure appears as well. With Manual you switch between field and road with a key, CTRL+P unless you change it in the controls of the game. The vehicle is fully original again when every row is on Original.</en>
+            <de>Steig in ein Fahrzeug und öffne ESC - Allgemeine Einstellungen - Fahr-Gefühl. Ganz oben stehen die Einstellungen für genau dieses Fahrzeug und für alles, was daran hängt. Mit den Pfeilen bei Einstellen für wechselst du zum angehängten Gerät oder Anhänger. Du siehst nur, was es wirklich hat: Reifen, die nachgeben können, Achsen mit eigenen Federn, Kabine und Hydraulik. Verändert wird erst etwas, wenn du etwas auswählst. Deine Werte gehören dir und gelten für jedes Fahrzeug dieses Modells, das du fährst. Fährt es jemand anderes, gelten dessen Werte. Das Gewicht von Geräten und Ladung drückt die Reifen dort zusammen, wo es sitzt. Hat das Fahrzeug eine Reifendruckanlage, gibt es dazu die Zeile Reifendruck. Bei Manuell schaltest du per Taste zwischen Feld und Straße um, mit STRG+P oder der Taste, die du in der Steuerung des Spiels festlegst. Ganz original ist das Fahrzeug wieder, wenn alle Zeilen auf Original stehen.</de>
+            <fr>Montez dans un véhicule et ouvrez ÉCHAP - Réglages généraux - Sensation De Conduite. Tout en haut se trouvent les réglages de ce véhicule et de tout ce qui y est attelé. Les flèches de Réglages pour passent à l'outil ou à la remorque attelés. Vous ne voyez que ce qu'il possède vraiment : pneus souples, essieux à ressorts, cabine et hydraulique. Rien ne change tant que vous ne choisissez rien. Vos valeurs sont à vous et valent pour chaque véhicule de ce modèle que vous conduisez. Si quelqu'un d'autre conduit, ce sont les siennes. Le poids des outils et de la charge écrase les pneus là où il se trouve. Si le véhicule possède un système de gonflage, la ligne Pression des pneus s'ajoute. Avec Manuel, vous passez du champ à la route avec une touche, CTRL+P ou celle choisie dans les commandes du jeu. Le véhicule redevient entièrement d'origine quand toutes les lignes sont sur Origine.</fr>
+        </text>
     </l10n>
 
     <helpLines>
@@ -962,6 +1307,10 @@ Version actuelle et signalement de bugs : github.com/OGW-LBO/FS25_DrivingFeel]]>
             <page id="drivingFeelHelp" title="$l10n_fg_help_pageTitle" iconSliceId="firstSteps_startingEquipment">
                 <paragraph>
                     <text text="$l10n_fg_help_intro"/>
+                </paragraph>
+                <paragraph>
+                    <title text="$l10n_fg_help_vehicleTitle"/>
+                    <text text="$l10n_fg_help_vehicle"/>
                 </paragraph>
                 <paragraph>
                     <title text="$l10n_fg_help_reglerTitle"/>

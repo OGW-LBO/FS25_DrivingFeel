@@ -49,8 +49,10 @@ SettingTopics.LIST = {
     },
 }
 
+SettingTopics.BY_ID = {}
 for index, topic in ipairs(SettingTopics.LIST) do
     topic.index = index
+    SettingTopics.BY_ID[topic.id] = topic
     topic.tooltip = topic.label .. "_t"
 
     for _, suffix in ipairs(topic.perClass or {}) do

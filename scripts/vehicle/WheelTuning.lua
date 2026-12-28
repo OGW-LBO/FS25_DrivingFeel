@@ -88,10 +88,12 @@ function WheelTuning.initialize(vehicle, spec)
             frictionScale = physics.frictionScale,
             brakeFactor = physics.brakeFactor,
             autoHoldBrakeFactor = physics.autoHoldBrakeFactor,
+            suspTravel = physics.suspTravel,
             staticCompression = getStaticCompression(physics),
             hasOwnSuspension = hasOwnSuspension[wheel] == true,
             groundFactor = 1,
             driveFactor = 1,
+            pressureState = 0,
             lateralFactor = 1,
             tractionFactor = 1,
             load = 0,
@@ -135,7 +137,7 @@ function WheelTuning.applyTyre(spec, wheel, values, keys)
     wheel.tractionFactor = clampFactor(longitudinal)
 
     local physics = wheel.physics
-    physics.maxLatStiffness = wheel.lateralStiffness * wheel.lateralFactor
+    physics.maxLatStiffness = wheel.lateralStiffness * wheel.lateralFactor * TyrePressure.getLateralFactor(wheel)
     physics.maxLongStiffness = wheel.longitudinalStiffness * wheel.tractionFactor
     WheelTuning.applyFriction(wheel, values, keys)
 end
@@ -160,6 +162,10 @@ function WheelTuning.applyBrake(wheel, factor)
 end
 
 function WheelTuning.getSuspensionFactors(wheel, values, keys)
+    if wheel.tyreLevel ~= nil then
+        return ProfileTuning.getTyreSuspension(wheel)
+    end
+
     local spring = MathUtil.lerp(values[keys.spring], values[keys.springLoaded], wheel.load)
     local damping = MathUtil.lerp(values[keys.damping], values[keys.dampingLoaded], wheel.load)
 
@@ -174,7 +180,13 @@ function WheelTuning.getSuspensionFactors(wheel, values, keys)
     local minSpring = wheel.staticCompression * (1 + wheel.load) / WheelTuning.MAX_STATIC_COMPRESSION
     spring = math.max(spring, math.min(minSpring, 1))
 
-    return clampFactor(spring), clampFactor(damping)
+    return clampFactor(spring), clampFactor(damping), wheel.suspTravel, 0
+end
+
+function WheelTuning.getSuspension(wheel, values, keys)
+    local spring, damping, travel, raise = WheelTuning.getSuspensionFactors(wheel, values, keys)
+    spring, damping = TyrePressure.adjustSuspension(wheel, spring, damping, travel, raise)
+    return spring, damping, travel, raise
 end
 
 function WheelTuning.applySuspension(wheel, values, keys)
@@ -182,8 +194,11 @@ function WheelTuning.applySuspension(wheel, values, keys)
         return
     end
 
-    local spring, damping = WheelTuning.getSuspensionFactors(wheel, values, keys)
-    if spring ~= wheel.appliedSpring or damping ~= wheel.appliedDamping then
+    local spring, damping, travel, raise = WheelTuning.getSuspension(wheel, values, keys)
+    local isRaised = BumpStop.set(wheel.physics, raise)
+    if isRaised or spring ~= wheel.appliedSpring or damping ~= wheel.appliedDamping
+            or travel ~= wheel.physics.suspTravel then
+        wheel.physics.suspTravel = travel
         wheel.physics:setSuspensionMultipliers(spring, damping)
         wheel.appliedSpring, wheel.appliedDamping = spring, damping
     end
@@ -215,6 +230,15 @@ function WheelTuning.measureLoad(wheel, values, keys, smoothingFactor)
         return
     end
 
+    wheel.tireLoad = MathUtil.lerp(wheel.tireLoad or tireLoad, tireLoad, smoothingFactor)
+    if wheel.tyreLevel ~= nil then
+        local spring = WheelTuning.getSuspension(wheel, values, keys)
+        if math.abs(spring - wheel.appliedSpring) > WheelTuning.LOAD_THRESHOLD * wheel.appliedSpring then
+            WheelTuning.applySuspension(wheel, values, keys)
+        end
+        return
+    end
+
     local load = math.clamp((tireLoad / physics.restLoad - 1) / (WheelTuning.FULL_LOAD - 1), 0, 1)
     wheel.load = wheel.load + (load - wheel.load) * smoothingFactor
 
@@ -224,7 +248,7 @@ function WheelTuning.measureLoad(wheel, values, keys, smoothingFactor)
 end
 
 function WheelTuning.measureGround(wheel, values, keys, wetness, smoothingFactor, driveFactor)
-    local target = GroundTuning.getFactor(wheel.physics, values, wetness)
+    local target = GroundTuning.getFactor(wheel.physics, values, wetness) * TyrePressure.getGripFactor(wheel)
     local factor = wheel.groundFactor + (target - wheel.groundFactor) * smoothingFactor
     if math.abs(factor - target) < WheelTuning.GROUND_THRESHOLD then
         factor = target

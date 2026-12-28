@@ -14,13 +14,14 @@ SettingPresets.GENTLE = 2
 SettingPresets.NOTICEABLE = 3
 SettingPresets.REALISTIC = 4
 
-SettingPresets.DEFAULT = SettingPresets.GENTLE
+SettingPresets.DEFAULT = SettingPresets.STOCK
 SettingPresets.NAMES = { [0] = "custom", "stock", "gentle", "noticeable", "realistic" }
 SettingPresets.TOLERANCE = 0.001
 
 -- Switches that decide whether and for whom the values apply are not part of a preset.
 local EXCLUDED = {
-    active = true, preset = true, cabActive = true, allowPersonal = true, wheelSync = true, debug = true,
+    active = true, preset = true, cabActive = true, allowPersonal = true, wheelSync = true, engineSound = true,
+    nearbySound = true, debug = true,
 }
 
 -- The tables only list what differs from stock.

@@ -26,11 +26,26 @@ LUA = [
     "scripts/settings/SettingTopics.lua",
     "scripts/settings/DrivingFeelSettings.lua",
     "scripts/settings/SettingsStorage.lua",
+    "scripts/settings/VehicleProfiles.lua",
+    "scripts/settings/VehicleProfileStorage.lua",
     "scripts/settings/SettingsConsole.lua",
     "scripts/events/ServerSettingsEvent.lua",
     "scripts/events/PersonalSettingsEvent.lua",
     "scripts/events/VehicleStatusEvent.lua",
+    "scripts/events/VehicleProfileEvent.lua",
+    "scripts/events/VehicleInfoEvent.lua",
+    "scripts/events/TyrePressureEvent.lua",
+    "scripts/events/PressureSwitchEvent.lua",
     "scripts/vehicle/AutopilotMonitor.lua",
+    "scripts/vehicle/VehicleAnalysis.lua",
+    "scripts/vehicle/ProfileTuning.lua",
+    "scripts/vehicle/BumpStop.lua",
+    "scripts/vehicle/TyrePressure.lua",
+    "scripts/vehicle/TyreVisuals.lua",
+    "scripts/vehicle/PressureKey.lua",
+    "scripts/vehicle/PressureSound.lua",
+    "scripts/vehicle/MultiplayerSound.lua",
+    "scripts/vehicle/NearbySound.lua",
     "scripts/vehicle/WheelTuning.lua",
     "scripts/vehicle/GroundTuning.lua",
     "scripts/vehicle/DriveTuning.lua",
@@ -41,14 +56,17 @@ LUA = [
     "scripts/vehicle/CabSuspension.lua",
     "scripts/vehicle/WheelSync.lua",
     "scripts/gui/SimpleRows.lua",
+    "scripts/gui/VehicleRows.lua",
     "scripts/gui/SettingsPage.lua",
     "scripts/gui/SettingsTab.lua",
+    "scripts/gui/PressureDisplay.lua",
     "scripts/DrivingFeel.lua",
 ]
 # Steht in <specializations>, nicht in <extraSourceFiles> - sonst laedt das Spiel die Datei doppelt.
 SPEZIALISIERUNG = "scripts/vehicle/DrivingFeelVehicle.lua"
 GUI = "gui/SettingsPage.xml"
-DATEIEN = ["modDesc.xml"] + LUA + [SPEZIALISIERUNG, GUI, ICON]
+KLANG = "sounds/tyrePressure.xml"
+DATEIEN = ["modDesc.xml"] + LUA + [SPEZIALISIERUNG, GUI, KLANG, ICON]
 
 # Die Vorlage liegt nur auf dem eigenen Rechner. Der Release-Workflow auf GitHub nimmt das
 # eingecheckte Icon.

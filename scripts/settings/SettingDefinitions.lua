@@ -133,6 +133,10 @@ add("multiplayer", "allowPersonal", SettingDefinitions.KIND_BOOL, {
     neutral = true, label = "fg_ui_allowPersonal", isServerOnly = true })
 add("multiplayer", "wheelSync", SettingDefinitions.KIND_BOOL, {
     neutral = true, label = "fg_ui_wheelSync", isServerOnly = true })
+add("multiplayer", "engineSound", SettingDefinitions.KIND_BOOL, {
+    neutral = true, label = "fg_ui_engineSound", isServerOnly = true })
+add("multiplayer", "nearbySound", SettingDefinitions.KIND_BOOL, {
+    neutral = true, label = "fg_ui_nearbySound", isServerOnly = true })
 
 add("messages", "debug", SettingDefinitions.KIND_BOOL, {
     neutral = false, label = "fg_ui_debug", legacyName = "debug", isServerOnly = true })

@@ -32,12 +32,15 @@ end
 function DrivingFeelVehicle.registerOverwrittenFunctions(vehicleType)
     SpecializationUtil.registerOverwrittenFunction(vehicleType, "loadComponentFromXML",
         DrivingFeelVehicle.loadComponentFromXML)
+    SpecializationUtil.registerOverwrittenFunction(vehicleType, "getAreSurfaceSoundsActive",
+        NearbySound.getAreSurfaceSoundsActive)
 end
 
 function DrivingFeelVehicle.registerEventListeners(vehicleType)
     for _, name in ipairs({
-        "onLoad", "onLoadFinished", "onUpdateInterpolation", "onUpdateTick", "onReadUpdateStream",
-        "onWriteUpdateStream", "onEnterVehicle", "onLeaveVehicle", "onRootVehicleChanged", "onAIImplementStart",
+        "onLoad", "onLoadFinished", "onReadStream", "onWriteStream", "onUpdateInterpolation", "onUpdateTick",
+        "onReadUpdateStream", "onWriteUpdateStream", "onEnterVehicle", "onLeaveVehicle", "onRootVehicleChanged", "onAIImplementStart",
+        "onRegisterActionEvents", "onDelete",
     }) do
         SpecializationUtil.registerEventListener(vehicleType, name, DrivingFeelVehicle)
     end
@@ -61,15 +64,27 @@ end
 
 function DrivingFeelVehicle:onLoad()
     local spec = DrivingFeelVehicle.getSpec(self)
+    spec.generalValues = SettingPresets.STOCK_VALUES
     spec.values = SettingPresets.STOCK_VALUES
+    spec.profile = nil
+    spec.analysis = nil
     spec.dirtyFlag = self:getNextDirtyFlag()
     spec.syncWheels = {}
     spec.isReady = false
+    TyrePressure.detect(self, spec)
+    if spec.pressure ~= nil then
+        PressureSound.initialize(self, spec.pressure)
+    end
+end
+
+function DrivingFeelVehicle:onDelete()
+    PressureSound.delete(DrivingFeelVehicle.getSpec(self).pressure)
 end
 
 function DrivingFeelVehicle:onLoadFinished()
     local spec = DrivingFeelVehicle.getSpec(self)
 
+    spec.fileName = VehicleProfiles.getFileName(self)
     spec.isTowed = DrivingFeelVehicle.getIsTowed(self)
     spec.class = DrivingFeelVehicle.getClass(self, spec.isTowed)
 
@@ -82,6 +97,7 @@ function DrivingFeelVehicle:onLoadFinished()
         CabSuspension.initialize(self, spec)
     end
     WheelSync.initialize(self, spec)
+    TyrePressure.initialize(self, spec)
 
     -- spreads the measurements of many vehicles over the frames
     spec.measureTimer = math.random() * DrivingFeelVehicle.MEASURE_INTERVAL
@@ -137,9 +153,13 @@ function DrivingFeelVehicle.refresh(vehicle)
 
     if vehicle.isServer then
         spec.driver = DrivingFeelSettings.getDriver(vehicle)
-        spec.values = DrivingFeelSettings.getValuesForDriver(spec.driver)
+        spec.generalValues = DrivingFeelSettings.getValuesForDriver(spec.driver)
         spec.needsRefresh = false
+        ProfileTuning.selectProfile(spec)
+        spec.values = ProfileTuning.getValues(spec, spec.generalValues)
 
+        ProfileTuning.apply(vehicle, spec)
+        TyrePressure.select(vehicle, spec)
         WheelTuning.apply(vehicle, spec)
         BodyTuning.apply(vehicle, spec)
         CouplingTuning.apply(vehicle, spec)
@@ -168,6 +188,7 @@ function DrivingFeelVehicle:onEnterVehicle()
 end
 
 function DrivingFeelVehicle:onLeaveVehicle()
+    PressureKey.reset(DrivingFeelVehicle.getSpec(self))
     refreshChain(self)
 end
 
@@ -183,6 +204,10 @@ function DrivingFeelVehicle:onAIImplementStart()
     end
 end
 
+function DrivingFeelVehicle:onRegisterActionEvents(isActiveForInput, isActiveForInputIgnoreSelection)
+    PressureKey.register(self, DrivingFeelVehicle.getSpec(self), isActiveForInputIgnoreSelection)
+end
+
 function DrivingFeelVehicle:onUpdateTick(dt)
     local spec = DrivingFeelVehicle.getSpec(self)
     if not spec.isReady then
@@ -196,6 +221,9 @@ function DrivingFeelVehicle:onUpdateTick(dt)
     spec.measureTimer = spec.measureTimer + dt
     if spec.measureTimer >= DrivingFeelVehicle.MEASURE_INTERVAL then
         if self.isActive and spec.driver ~= DrivingFeelSettings.DRIVER_AUTOMATIC then
+            if TyrePressure.update(self, spec, spec.measureTimer) then
+                WheelTuning.apply(self, spec)
+            end
             WheelTuning.measure(spec, spec.measureTimer)
             BodyTuning.checkExternalChange(spec)
             CouplingTuning.checkJoint(self, spec)
@@ -204,11 +232,37 @@ function DrivingFeelVehicle:onUpdateTick(dt)
     end
 
     WheelSync.updateServer(self, spec)
+    TyreVisuals.update(self, spec.pressure, dt)
+    PressureSound.update(self, spec.pressure)
 end
 
 
 function DrivingFeelVehicle:onUpdateInterpolation(dt)
-    WheelSync.updateClient(self, DrivingFeelVehicle.getSpec(self), dt)
+    local spec = DrivingFeelVehicle.getSpec(self)
+    WheelSync.updateClient(self, spec, dt)
+    TyreVisuals.update(self, spec.pressure, dt)
+    PressureSound.update(self, spec.pressure)
+    MultiplayerSound.updateCompressor(self)
+end
+
+-- A joining player gets the pressure with the vehicle, later changes come as an event.
+function DrivingFeelVehicle:onReadStream(streamId, connection)
+    local step, target = TyrePressureEvent.readState(streamId)
+    local pressure = DrivingFeelVehicle.getSpec(self).pressure
+    if pressure ~= nil then
+        pressure.step = step
+        pressure.target = target
+        TyreVisuals.showNow(pressure)
+    end
+end
+
+function DrivingFeelVehicle:onWriteStream(streamId, connection)
+    local pressure = DrivingFeelVehicle.getSpec(self).pressure
+    if pressure ~= nil then
+        TyrePressureEvent.writeState(streamId, pressure.step, pressure.target)
+    else
+        TyrePressureEvent.writeState(streamId, nil, nil)
+    end
 end
 
 function DrivingFeelVehicle:onReadUpdateStream(streamId, _, connection)

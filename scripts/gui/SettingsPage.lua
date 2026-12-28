@@ -1,8 +1,8 @@
 --
 -- SettingsPage
 --
--- The rows of the settings page. The simple view with a few choices is shown first, a switch at the end
--- replaces it with all single values, sorted by area.
+-- The rows of the settings page. The vehicle the player sits in comes first, then the general values: a
+-- simple view with a few choices, and a switch at the end that shows all single values, sorted by area.
 --
 -- OGW
 --
@@ -104,6 +104,9 @@ function SettingsPage:createRow(id, callback)
 end
 
 function SettingsPage:createRows()
+    self.headers.thisVehicle = self:createHeader("fg_sec_thisVehicle")
+    self.vehicleRows = VehicleRows.new(self)
+
     self.headers.selection = self:createHeader("fg_sec_selection")
 
     if DrivingFeelSettings.getIsMultiplayer() then
@@ -190,7 +193,18 @@ function SettingsPage:chooseScope()
     end
 end
 
+function SettingsPage.getOffTooltip()
+    return DrivingFeelSettings.getIsMultiplayer() and "fg_ui_off_server" or "fg_ui_off_single"
+end
+
+function SettingsPage:getIsLocked()
+    return not DrivingFeelSettings.getCanEdit(self.scope) or not DrivingFeelSettings.getHasEffect(self.scope)
+end
+
 function SettingsPage:getScopeTooltip()
+    if not DrivingFeelSettings.getHasEffect(self.scope) then
+        return SettingsPage.getOffTooltip()
+    end
     if DrivingFeelSettings.getCanEdit(self.scope) then
         return self.scope == DrivingFeelSettings.SCOPE_SERVER and "fg_ui_scope_server" or "fg_ui_scope_personal"
     end
@@ -199,7 +213,7 @@ function SettingsPage:getScopeTooltip()
 end
 
 function SettingsPage:getIsHeaderVisible(id)
-    if id == "view" then
+    if id == "view" or id == "thisVehicle" then
         return true
     elseif id == "simple" then
         return not self.isExpert
@@ -254,7 +268,7 @@ function SettingsPage:updateRows()
     self:chooseScope()
 
     local values = DrivingFeelSettings.getValues(self.scope)
-    local isLocked = not DrivingFeelSettings.getCanEdit(self.scope)
+    local isLocked = self:getIsLocked()
     local isPersonal = self.scope == DrivingFeelSettings.SCOPE_PERSONAL
 
     if self.scopeRow ~= nil then
@@ -265,6 +279,7 @@ function SettingsPage:updateRows()
     self.areaRow.option:setState(self:getAreaState())
     self.viewRow.option:setState(self.isExpert and 2 or 1)
     self.simpleRows:update(not self.isExpert)
+    self.vehicleRows:updateRows()
 
     for id, header in pairs(self.headers) do
         header:setVisible(self:getIsHeaderVisible(id))

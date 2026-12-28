@@ -46,15 +46,32 @@ function CabSuspension.initialize(vehicle, spec)
     end
 end
 
+-- Seats and cabs move, the upper body of the driver alone is not worth a setting.
+function CabSuspension.getIsAvailable(spec)
+    for _, entry in ipairs(spec.cabNodes or {}) do
+        if not entry.node.useCharacterTorso then
+            return true
+        end
+    end
+    return false
+end
+
+function CabSuspension.getValues(spec)
+    local profile = VehicleProfiles.getPersonal(spec.fileName)
+    if profile ~= nil then
+        return SettingPresets.LIST[SettingTopics.BY_ID.cab.presets[profile.cab]]
+    end
+
+    local values = DrivingFeelSettings.getLocalValues()
+    return values.cabActive and values or SettingPresets.STOCK_VALUES
+end
+
 function CabSuspension.apply(spec)
     if spec.cabNodes == nil or #spec.cabNodes == 0 then
         return
     end
 
-    local values = DrivingFeelSettings.getLocalValues()
-    if not values.cabActive then
-        values = SettingPresets.STOCK_VALUES
-    end
+    local values = CabSuspension.getValues(spec)
 
     for _, entry in ipairs(spec.cabNodes) do
         local node = entry.node

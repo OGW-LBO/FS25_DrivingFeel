@@ -30,6 +30,21 @@ local function getJoint(vehicle)
     return jointDesc, inputJoint
 end
 
+function CouplingTuning.getHasSpring(vehicle, spec)
+    local jointDesc, inputJoint = getJoint(vehicle)
+    if KEYS[spec.class] == nil or jointDesc == nil then
+        return false
+    end
+
+    for axis = 1, 3 do
+        if math.max(jointDesc.rotLimitSpring[axis], inputJoint.rotLimitSpring[axis],
+                jointDesc.transLimitSpring[axis], inputJoint.transLimitSpring[axis]) > 0 then
+            return true
+        end
+    end
+    return false
+end
+
 function CouplingTuning.apply(vehicle, spec)
     local key = KEYS[spec.class]
     local jointDesc, inputJoint = getJoint(vehicle)

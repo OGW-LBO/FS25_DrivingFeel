@@ -53,6 +53,11 @@ function DrivingFeelSettings.getCanEdit(scope)
         or (g_currentMission ~= nil and g_currentMission.isMasterUser == true)
 end
 
+-- Personal values count only while the mod is switched on for the server.
+function DrivingFeelSettings.getHasEffect(scope)
+    return scope == DrivingFeelSettings.SCOPE_SERVER or DrivingFeelSettings.server.active
+end
+
 
 -- A preset moves all the other values, and changing a single one makes the preset fall back to custom.
 function DrivingFeelSettings.assign(values, definition, value)
@@ -172,6 +177,12 @@ function DrivingFeelSettings.onUserRemoved(_, removedUser)
         local user = userManager:getUserByUserId(userId)
         if user == nil or user == removedUser then
             DrivingFeelSettings.playerValues[userId] = nil
+        end
+    end
+    for userId in pairs(VehicleProfiles.playerProfiles) do
+        local user = userManager:getUserByUserId(userId)
+        if user == nil or user == removedUser then
+            VehicleProfiles.playerProfiles[userId] = nil
         end
     end
 end

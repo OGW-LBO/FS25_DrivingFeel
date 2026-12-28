@@ -1,4 +1,5 @@
-# Baut die ZIP und haengt sie an ein Release mit dem Tag "v<Version>". Startet bei jedem
+# Legt fuer jede neue Version ein Release mit dem Tag "v<Version>" an und haengt die ZIP
+# aus dem Repository unveraendert an, also genau die getestete Datei. Startet bei jedem
 # Push auf main, veroeffentlicht aber nur, wenn docs/releases/<Version>.md vorhanden ist
 # und es zu dieser Version noch kein Release gibt.
 name: Release
@@ -31,9 +32,12 @@ jobs:
             echo "PUBLISH=1" >> "$GITHUB_ENV"
           fi
 
-      - name: ZIP bauen
+      - name: ZIP mit dem Quellstand vergleichen
         if: env.PUBLISH == '1'
-        run: python3 _build.py
+        run: |
+          unzip -q -o FS25_DrivingFeel.zip
+          git status --porcelain
+          test -z "$(git status --porcelain)"
 
       - name: Release anlegen
         if: env.PUBLISH == '1'

@@ -15,7 +15,10 @@ InitEventClass(VehicleStatusEvent, "VehicleStatusEvent")
 VehicleStatusEvent.SOURCE_STOCK = 0
 VehicleStatusEvent.SOURCE_SERVER = 1
 VehicleStatusEvent.SOURCE_PERSONAL = 2
-VehicleStatusEvent.SOURCE_NAMES = { [0] = "stock values", "server values", "values of the driver" }
+VehicleStatusEvent.SOURCE_VEHICLE = 3
+VehicleStatusEvent.SOURCE_NAMES = {
+    [0] = "stock values", "server values", "values of the driver", "own values for this vehicle",
+}
 
 VehicleStatusEvent.WHEEL_BITS = 6
 VehicleStatusEvent.WHEEL_FIELDS = { "friction", "traction", "lateral", "spring", "slip" }
@@ -41,7 +44,9 @@ function VehicleStatusEvent.collect(vehicle)
     local spec = DrivingFeelVehicle.getSpec(vehicle)
 
     local source = VehicleStatusEvent.SOURCE_PERSONAL
-    if spec.values == SettingPresets.STOCK_VALUES then
+    if spec.profile ~= nil then
+        source = VehicleStatusEvent.SOURCE_VEHICLE
+    elseif spec.values == SettingPresets.STOCK_VALUES then
         source = VehicleStatusEvent.SOURCE_STOCK
     elseif spec.values == DrivingFeelSettings.server then
         source = VehicleStatusEvent.SOURCE_SERVER

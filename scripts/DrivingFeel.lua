@@ -76,6 +76,7 @@ function DrivingFeel:loadMap()
     end
     if g_dedicatedServer == nil then
         SettingsStorage.loadPersonal()
+        VehicleProfileStorage.loadProfiles()
         g_messageCenter:subscribeOneshot(MessageType.OWN_PLAYER_ENTERED, DrivingFeel.onPlayerEntered, DrivingFeel)
     end
 
@@ -93,6 +94,7 @@ end
 
 function DrivingFeel:onPlayerEntered()
     DrivingFeelSettings.publishPersonal()
+    VehicleProfiles.publishAll()
     CabSuspension.applyToAll()
 end
 
@@ -101,9 +103,14 @@ function DrivingFeel:deleteMap()
     g_messageCenter:unsubscribeAll(DrivingFeelSettings)
     SettingsConsole.unregister()
     DrivingFeelSettings.playerValues = {}
+    VehicleProfiles.reset()
+    PressureDisplay.reset()
+    NearbySound.reset()
 end
 
 function DrivingFeel:update(dt)
+    PressureKey.update()
+    NearbySound.update(dt)
     if g_dedicatedServer ~= nil or DrivingFeel.settingsPage ~= nil
             or DrivingFeel.numMenuAttempts >= DrivingFeel.MAX_MENU_ATTEMPTS or g_localPlayer == nil then
         return
@@ -111,6 +118,12 @@ function DrivingFeel:update(dt)
 
     DrivingFeel.numMenuAttempts = DrivingFeel.numMenuAttempts + 1
     DrivingFeel.settingsPage = SettingsTab.create()
+end
+
+function DrivingFeel:draw()
+    if g_dedicatedServer == nil then
+        PressureDisplay.draw()
+    end
 end
 
 addModEventListener(DrivingFeel)

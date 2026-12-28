@@ -96,12 +96,14 @@ end
 
 function SettingsTab.addListeners(settingsFrame, settingsPage)
     settingsFrame.onFrameOpen = Utils.appendedFunction(settingsFrame.onFrameOpen, function()
+        settingsPage.vehicleRows:onOpen()
         settingsPage:updateRows()
     end)
 
-    settingsFrame.update = Utils.appendedFunction(settingsFrame.update, function(frame)
+    settingsFrame.update = Utils.appendedFunction(settingsFrame.update, function(frame, dt)
         if getIsOwnState(frame.subCategoryPaging, frame.subCategoryPaging.state) then
             frame.categoryHeaderText:setText(g_i18n:getText(SettingsTab.TITLE))
+            settingsPage.vehicleRows:update(dt)
         end
     end)
 
@@ -118,6 +120,7 @@ end
 function SettingsTab.onOpen(settingsFrame, settingsPage)
     settingsFrame:updateAbsolutePosition()
     settingsFrame.categoryHeaderText:setText(g_i18n:getText(SettingsTab.TITLE))
+    settingsPage.vehicleRows:onOpen()
     settingsPage:updateRows()
     settingsFrame.settingsSlider:setDataElement(settingsPage.drivingFeelLayout)
 end

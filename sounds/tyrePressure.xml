@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Sounds of the base game for vehicles that have a pressure system but no sounds for it. -->
+<tyrePressure>
+    <emptySound file="$data/sounds/tools/pressureWash/objPressureWasherWashing_01.ogg" volumeScale="0.35"/>
+    <fillSound file="$data/sounds/vehicles/compressor/compressorLoop2.ogg" volumeScale="0.6"/>
+    <stopSound file="$data/sounds/vehicles/compressor/vehTruckRegulatorValveAirRelease_01.ogg" volumeScale="0.5"/>
+</tyrePressure>

@@ -95,7 +95,7 @@ function SimpleRows:update(isVisible)
     local scope = self.page.scope
     local values = DrivingFeelSettings.getValues(scope)
     local isPersonal = scope == DrivingFeelSettings.SCOPE_PERSONAL
-    local isLocked = not DrivingFeelSettings.getCanEdit(scope)
+    local isLocked = self.page:getIsLocked()
 
     self.presetRow.box:setVisible(isVisible)
     for _, row in ipairs(self.topicRows) do
@@ -110,7 +110,9 @@ function SimpleRows:update(isVisible)
         preset = isPersonal and SimpleRows.LIKE_SERVER or SettingPresets.STOCK
     end
     self:updatePresetRow(preset, isPersonal)
-    self.presetRow.tooltip:setText(g_i18n:getText(PRESET_TOOLTIPS[preset]))
+    local hasEffect = DrivingFeelSettings.getHasEffect(scope)
+    self.presetRow.tooltip:setText(g_i18n:getText(hasEffect and PRESET_TOOLTIPS[preset]
+        or SettingsPage.getOffTooltip()))
     self.presetRow.option:setDisabled(isLocked)
 
     local shownValues = values

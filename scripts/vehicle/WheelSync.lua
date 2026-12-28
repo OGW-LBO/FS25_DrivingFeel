@@ -2,8 +2,8 @@
 -- WheelSync
 --
 -- Wheel physics only exists on the server. The game sends the wheels in coarse steps and lets the client
--- guess the slip, and it cuts off the negative motor load of a vehicle that brakes with its engine. This
--- sends both as the server calculated them, as part of the normal vehicle update.
+-- guess the slip. This sends them as the server calculated them, as part of the normal vehicle update.
+-- The motor load stays with the game, its sound depends on the values the game sends itself.
 --
 -- OGW
 --
@@ -14,7 +14,6 @@ WheelSync.SPEED_BITS, WheelSync.MAX_SPEED = 12, 128          -- rad/s in both di
 WheelSync.SLIP_BITS = 6
 WheelSync.HEIGHT_BITS, WheelSync.MAX_HEIGHT = 12, 2.048      -- m around the lowest wheel position
 WheelSync.SUSPENSION_BITS, WheelSync.MAX_SUSPENSION = 10, 1.28
-WheelSync.LOAD_BITS = 8
 
 -- ticks a vehicle keeps sending after the last change, so the final state survives a lost packet
 WheelSync.HOLD_TICKS = 3
@@ -45,10 +44,6 @@ local function getWheelIntegers(entry)
         quantize(netInfo.slip, 0, 1, WheelSync.SLIP_BITS),
         quantizeSigned(netInfo.y - entry.baseHeight, WheelSync.MAX_HEIGHT, WheelSync.HEIGHT_BITS),
         quantize(netInfo.suspensionLength, 0, WheelSync.MAX_SUSPENSION, WheelSync.SUSPENSION_BITS)
-end
-
-local function getLoadInteger(motor)
-    return quantizeSigned(motor.rawLoadPercentage, 1, WheelSync.LOAD_BITS)
 end
 
 
@@ -92,11 +87,6 @@ function WheelSync.updateServer(vehicle, spec)
         end
     end
 
-    if spec.motor ~= nil then
-        local load = getLoadInteger(spec.motor)
-        hasChanged = hasChanged or load ~= spec.sentLoad
-        spec.sentLoad = load
-    end
 
     if hasChanged then
         spec.syncTicks = WheelSync.HOLD_TICKS
@@ -114,9 +104,6 @@ function WheelSync.write(_, spec, streamId)
         streamWriteUIntN(streamId, slip, WheelSync.SLIP_BITS)
         streamWriteUIntN(streamId, height, WheelSync.HEIGHT_BITS)
         streamWriteUIntN(streamId, suspension, WheelSync.SUSPENSION_BITS)
-    end
-    if spec.motor ~= nil then
-        streamWriteUIntN(streamId, getLoadInteger(spec.motor), WheelSync.LOAD_BITS)
     end
 end
 
@@ -138,16 +125,7 @@ function WheelSync.read(_, spec, streamId)
             entry.suspension[setter](entry.suspension,
                 dequantize(suspension, 0, WheelSync.MAX_SUSPENSION, WheelSync.SUSPENSION_BITS))
         end
-
-        if spec.motor ~= nil then
-            spec.receivedLoad = dequantizeSigned(streamReadUIntN(streamId, WheelSync.LOAD_BITS), 1, WheelSync.LOAD_BITS)
-        end
         spec.hasReceivedWheels = true
-    end
-
-    -- Motorized has just written its cut off value, in every update and not only in the changed ones
-    if spec.receivedLoad ~= nil and DrivingFeelSettings.server.wheelSync then
-        spec.motor.rawLoadPercentage = spec.receivedLoad
     end
 end
 
